@@ -47,7 +47,10 @@ use crate::terminal::TerminalTab;
 use crate::terminal_tab;
 use crate::theme::{self, Tokens};
 
+#[cfg(not(windows))]
 pub const APP_ID: &str = "io.github.brossh.BroSSH";
+#[cfg(windows)]
+pub const APP_ID: &str = "io.github.brossh.Shibboleet";
 
 
 

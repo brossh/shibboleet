@@ -241,6 +241,18 @@ fn ctrl(args: &[String]) -> ExitCode {
 
 fn run(headless: bool, requests: Vec<Command>) -> ExitCode {
     if !headless {
+        // Give Explorer a stable identity across portable installs and separate
+        // the taskbar group from legacy BroSSH windows.
+        #[cfg(windows)]
+        {
+            use windows_sys::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID;
+            let id: Vec<u16> = APP_ID.encode_utf16().chain([0]).collect();
+            // SAFETY: the string is NUL terminated and lives through the call.
+            let hr = unsafe { SetCurrentProcessExplicitAppUserModelID(id.as_ptr()) };
+            if hr < 0 {
+                log::warn!("Could not set the Shibboleet taskbar ID: {hr:#x}");
+            }
+        }
         brossh_gui::profile_association::start(false);
     }
     let Some(paths) = Paths::from_env() else {

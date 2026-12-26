@@ -135,6 +135,33 @@ impl Registry {
     }
 }
 
+// winit sets the small window icon. eframe's taskbar update targets the active
+// window, which can be a different viewport or absent during background startup.
+// Set both sizes on each actual top-level HWND, including detached sessions.
+fn set_window_icons(hwnd: HWND) {
+    // SAFETY: publish_to receives a live window on this GUI thread. Resource 1
+    // is the mug in windows/brossh.rc. LR_SHARED keeps the handles valid for
+    // the lifetime of the executable. Do not free them or winit's old handles.
+    unsafe {
+        let module = GetModuleHandleW(std::ptr::null());
+        if module.is_null() {
+            return;
+        }
+        for (kind, width, height) in [
+            (ICON_SMALL, SM_CXSMICON, SM_CYSMICON),
+            (ICON_BIG, SM_CXICON, SM_CYICON),
+        ] {
+            let icon = LoadImageW(
+                module, 1usize as *const u16, IMAGE_ICON,
+                GetSystemMetrics(width), GetSystemMetrics(height), LR_SHARED,
+            );
+            if !icon.is_null() {
+                SendMessageW(hwnd, WM_SETICON, kind as WPARAM, icon as LPARAM);
+            }
+        }
+    }
+}
+
 fn publish_to(ctx: &egui::Context, parent: HWND) {
     let px = ctx.pixels_per_point();
     let viewport = ctx.viewport_rect();
@@ -148,6 +175,7 @@ fn publish_to(ctx: &egui::Context, parent: HWND) {
             if parent != r.parent {
                 r.clear();
                 r.parent = parent;
+                set_window_icons(parent);
                 let class = WNDCLASSW {
                     lpfnWndProc: Some(window),
                     hInstance: instance,
