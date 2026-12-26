@@ -2,6 +2,8 @@
 
 # Shibboleet
 
+**[Download for Windows x64 · v1.0.0 (portable ZIP)](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip)**
+
 <img src="docs/art/intro.webp" alt="Shibboleet and the family from Raj’s Tea" width="680">
 
 **The SSH workbench you can trust with both yourself and your AI agent.**
@@ -261,6 +263,8 @@ Comparisons are deliberately general; check each product's current documentation
 
 ## Install
 
+**[Download Shibboleet 1.0.0 for Windows x64 (ZIP)](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip)** · [SHA-256](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip.sha256) · [Release notes](https://github.com/brossh/shibboleet/releases/tag/v1.0.0)
+
 > **Platform status:** Linux (x86_64, aarch64) and Windows 10/11 (x86_64). macOS is on the roadmap.
 
 **Tarball** (`shibboleet-<version>-linux-<arch>.tar.gz`): unpack and run `shibboleet`. AI assistants connect to its built-in HTTP MCP server (see above); no separate console program is shipped.
@@ -269,7 +273,7 @@ An AppImage can also be built with `packaging/linux/package.sh`.
 
 **Windows** (`shibboleet-<version>-windows-x86_64.zip`): unpack anywhere and run `shibboleet.exe`. Keep the DLLs next to it. Settings and the vault live in `%APPDATA%\shibboleet` and `%LOCALAPPDATA%\shibboleet`. Until December 2026 the program was called BroSSH: folders named `brossh` from that time stay in use, and nothing is moved.
 
-Pre-built artifacts are not published in this repository's tree. Build them yourself as shown below.
+Windows binaries are available in [GitHub Releases](https://github.com/brossh/shibboleet/releases). For Linux, follow the build instructions below.
 
 ---
 
