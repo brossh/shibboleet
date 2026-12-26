@@ -1,0 +1,4 @@
+# Build scripts extract verbatim blocks from vendored sources, so LF is required on every OS.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf

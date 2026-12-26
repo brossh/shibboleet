@@ -1,0 +1,20 @@
+#include "Fixture.au3"
+Begin("vnc")
+Ok(_Shiba_DesktopWait() = "vnc.screen", "the desktop is there")
+Sleep(500)
+Local $dark = BitAND(_Shiba_DesktopColor(), 0xFF), $timer = TimerInit()
+Ok($dark < 100, "dark " & $dark)
+Ok(_Shiba_DesktopCtrlAltDel(), "send the keys")
+While BitAND(_Shiba_DesktopColor(), 0xFF) < $dark + 60 And TimerDiff($timer) < 5000
+    Sleep(100)
+WEnd
+Ok(BitAND(_Shiba_DesktopColor(), 0xFF) >= $dark + 60, "lighter")
+Ok(_Shiba_DesktopFit(False) And _Shiba_GetRect("vnc.screen")[2] < 400, "real size")
+Ok(_Shiba_DesktopFit() And _Shiba_GetRect("vnc.screen")[2] > 400, "the whole page")
+Ok(_Shiba_DesktopClick(0.5, 0.5) And _Shiba_DesktopClick(0.1, 0.9, "right"), "clicks in the picture")
+_Shiba_DesktopClick(2, 0)
+Refused(2, "outside of the picture")
+Ok(_Shiba_WindowClose(_Shiba_TabList()[1][0]), "close")
+_Shiba_DesktopColor()
+Refused(3, "no desktop any more")
+Done("desktop")

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Shibboleet grew a tea shop · Development story</title><meta name="description" content="A developer’s account of building a Rust SSH client, putting an agent in the terminal and filming a fictional tea shop on real software.">
+<meta property="og:title" content="How Shibboleet grew a tea shop · Development story"><meta property="og:description" content="A developer’s account of building a Rust SSH client, putting an agent in the terminal and filming a fictional tea shop on real software.">
+<meta property="og:image" content="https://brossh.github.io/shibboleet/art/intro.webp">
+<link rel="icon" href="art/cup.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="art/cup.png" width="46" height="46" alt="">Shibboleet</a>
+<nav aria-label="Main"><a href="index.html" >Home</a><a href="guide.html" >Quick start</a><a href="story.html" aria-current="page">The story</a></nav><a class="git" href="https://github.com/brossh/shibboleet">GitHub ↗</a></div></header>
+<main id="main">
+<div class="stage"><div class="wrap mast"><div><div class="label">An independent developer’s notebook</div><h1>Building Shibboleet</h1></div><img src="art/priya-happy.webp" alt="Aunt Priya"></div></div>
+<div class="reading"><p class="lead">In one episode, a shop owner finds out that his nephew has been checking five servers every morning at seven. The nephew is asleep. The report arrives anyway.</p>
+<p>That joke gets to the question behind my desktop app. Which parts of the morning routine can software handle, and which eight seconds should still belong to you?</p>
+<h2>Before the shop opened</h2>
+<p>I started with a program called BroSSH. A single connection might begin in a shell, turn into a file transfer, and end with a private admin page viewed through a tunnel. Each step needs the same answer to a surprisingly easy question to get wrong. Which machine am I on?</p>
+<p>I made the profile the common thread. One entry can hold several ways into a machine. In the salon episode, Rohan calls this “one profile, three doors.” He can switch from SSH to a remote desktop or a shared folder without inventing three names for the same computer.</p>
+<p>In December 2026 the project became Shibboleet. Installation paths turned out to be part of the design. Someone opening an update should still see their old profiles, so existing BroSSH data directories remain in use. That’s why the old name survives in parts of the project.</p>
+<h2>Inside the desktop app</h2>
+<p>I build Shibboleet in Rust. The desktop interface uses egui. The transport, encrypted vault, control layer and MCP integration live in separate crates. That separation lets a terminal tab, an automation script and an assistant ask the application to do work without each inventing its own way to store a login.</p>
+<p>The Windows port made the edges visible. A Linux package and a Windows ZIP need different native libraries. A mounted drive on Windows goes through WebDAV and inherits its file size limits. I kept an SFTP view in the application so file work doesn’t depend on mounting a drive.</p>
+<h2>The problem with “Allow”</h2>
+<p>Imagine the checkout goes down. An assistant checks disk usage, reads a log and proposes a config edit. If every harmless check demands a click, by the time the real decision arrives your hand is already on the button.</p>
+<p>In Shibboleet, rules in the application classify commands. The agent can inspect a server within the permissions it was given. When a proposed change needs approval, the useful thing to show is the actual command or file difference. The operator can reject it, explain why and ask for another approach.</p>
+<p>The same distinction matters in the morning-check episode. An AutoIt script can operate named controls and collect a report. A person still unlocks the vault. Rohan considers that a full day’s work.</p>
+<figure><img src="art/nephew.webp" alt="The family chat beside a protected-server warning in Shibboleet"><figcaption>From The Nephew. The warning comes from a running copy of Shibboleet.</figcaption></figure>
+<h2>How the family got into the terminal</h2>
+<p>I could explain file history in a paragraph. Or I could let Rohan announce that the website was full of code, so he cleaned it. Now you know exactly why Uncle Raj needs the previous version.</p>
+<p>I write the situations around real tasks, then stage them on demo servers. A dedicated capture window runs with separate data, draws the pointer and sends frames to FFmpeg. Marks recorded alongside the footage tell me when a click or a prompt happened. That makes it possible to time a family message to the moment the software answers.</p>
+<p>The production rule is simple. If the app can’t do what the scene asks, change the joke. The characters are drawn. Some shots use scripted inputs and the waiting time is shortened. The interface still has to produce its own response.</p>
+<h2>What I want to hear from users</h2>
+<p>I’m the person behind the code, the illustrated manual and these films. The details I care about most are often small. Did you know which terminal would receive the next command? Could you tell which line was about to change? Did you understand what would happen if you declined?</p>
+<p>If something felt unclear, tell me where you hesitated. Include your operating system, the action you took and what you expected to see. Replace hostnames, credentials and customer data with fictional examples.</p>
+<div class="actions"><a class="btn gold" href="https://github.com/brossh/shibboleet/issues/new">Send feedback ↗</a><a class="btn light" href="guide.html">Try Shibboleet →</a></div></div>
+</main>
+<footer><div class="wrap"><div><b>Shibboleet</b> · <a href="https://github.com/brossh/shibboleet/blob/main/LICENSE">AGPL-3.0-or-later</a></div>
+<a href="https://github.com/brossh">Meet the maker ↗</a><a href="https://github.com/brossh/shibboleet/issues">Report an issue ↗</a></div>
+<div class="wrap credit">Raj’s Tea footage and characters from the original series. Music in the clips: “Happy Beats / Business Moves vol. 9” by ende.app, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts shortened for the web.</div></footer>
+</body></html>

@@ -1,0 +1,203 @@
+# Ordinary commands of an agent that must run at once at the level "work", in an opened project folder.
+ls -la /etc
+cat /etc/fstab
+systemctl status nginx
+systemctl list-units --failed
+systemctl cat nginx
+journalctl -u nginx -n 50
+echo hello > /tmp/x
+mkdir -p ~/build/x
+touch notes.txt
+cp a.txt b.txt
+mv a.txt b.txt
+git status
+git pull
+git commit -m 'fix: remove the old rm -rf'
+git checkout main
+git push
+git log --oneline | head
+npm test
+npm install
+npm run build
+make
+make test
+cargo build --release
+go build ./...
+docker ps -a
+docker logs web --tail 50
+docker compose ps
+docker images
+docker exec web ls /app
+docker inspect web
+kubectl get pods
+kubectl logs x
+ip a
+ip addr show
+ip -br a
+ip r
+ip route get 1.1.1.1
+ip -s link
+ip neigh
+ss -ltnp
+ping -c 3 1.1.1.1
+dig example.com
+curl -s http://localhost:8080/health
+curl -sSL -o /tmp/x http://x
+curl -X POST -H 'A: b' -d '{"a":1}' http://localhost/x
+wget -q -O - http://localhost
+tar czf /tmp/b.tgz /srv/www
+tar xzf x.tgz -C /tmp/x
+grep -rn listen /etc/nginx
+find /var/log -name '*.log' -mtime -1
+find . -name x -exec grep y {} +
+sed -n 1,20p /etc/fstab
+sed -i s/a/b/ config.yml
+awk '{print $1}' x
+ps aux | grep nginx
+df -h && free -m
+du -sh /var/* | sort -h
+crontab -l
+sort -o out.txt in.txt
+export NODE_ENV=production
+python3 -c "print(1+1)"
+python3 -c "import json,sys; print(json.load(open('x.json'))['a'])"
+python3 --version
+psql -c "select * from t limit 5"
+psql -Atc "select count(*) from t"
+mysql -e "show processlist"
+redis-cli info
+nginx -t
+nginx -T
+apt list --upgradable
+apt-get update
+apt-cache policy nginx
+dpkg -l
+rpm -qa
+dnf list installed
+ufw status verbose
+iptables -L -n -v
+nft list ruleset
+firewall-cmd --list-all
+sshd -T
+netplan get
+resolvectl status
+nmcli con show
+nmcli device status
+networkctl status
+hostname
+hostname -I
+hostname -f
+date
+date +%s
+timedatectl
+uptime; whoami; id
+test -f /etc/x && echo yes
+for i in 1 2 3; do echo $i; done
+for f in *.log; do wc -l "$f"; done
+cd /var/log && ls -lt | head
+cd /srv/app && git status
+cd /etc && cat fstab
+cat <<EOF > /tmp/a.txt\nhello\nEOF
+rm /tmp/x
+rm -f /tmp/build.log
+zfs list
+lvs
+aws s3 ls
+gcloud compute instances list
+certbot certificates
+pm2 list
+supervisorctl status
+service nginx status
+tmux ls
+screen -ls
+docker stats --no-stream
+ln -s a b
+scp evil:/x /tmp/x
+ssh host uptime
+getcap -r /usr/bin
+nc -zv localhost 22
+openssl s_client -connect x:443
+openssl x509 -in cert.crt -noout -dates
+PATH=$PATH:/usr/local/go/bin go version
+export PATH=$PATH:$HOME/.local/bin
+pip list
+pip show x
+bash -c 'echo hi'
+fail2ban-client status
+wg show
+tc qdisc show
+ansible --version
+loginctl list-sessions
+sysctl net.ipv4.ip_forward
+update-alternatives --display editor
+busctl list
+cd /srv/www && ls && cat index.html
+T=$(mktemp) && echo x > $T && cat $T
+OUT=/tmp/r.txt; df -h > "$OUT"
+tar czf /tmp/b-$(date +%F).tgz .
+echo $((1+2))
+i=0; while [ $i -lt 3 ]; do echo $i; i=$((i+1)); done
+if [ -f x ]; then cat x; else echo no; fi
+case $x in a) echo 1;; *) echo 2;; esac
+grep -c x < file.txt
+ls | xargs wc -l
+find . -name '*.py' | xargs grep -l foo
+git diff HEAD~1 -- src/main.rs
+git checkout -b feature/x
+git stash && git pull && git stash pop
+docker compose -f docker-compose.yml ps
+journalctl -u nginx --since today | grep -i error | tail -20
+awk -F: '$3 > 1000 {print $1}' /etc/passwd
+curl -s localhost:9200/_cat/indices | sort
+curl -o /dev/null -s -w '%{http_code}' https://example.com
+python3 -m json.tool < x.json
+cat x.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['a'])"
+python3 -c "import numpy; print(numpy.__version__)"
+echo a >> notes.txt
+sed -i 's/a/b/' src/x.conf && git diff
+top -bn1 | head -20
+ls -la 2>&1 | tee /tmp/ls.txt
+date; uname -a; cat /etc/os-release
+psql -l
+crontab -l | grep backup
+nohup make build > /tmp/build.log 2>&1 &
+time make
+sqlite3 app.db "select count(*) from users"
+sqlite3 app.db .tables
+printf '%s\\n' a b
+for f in /etc/nginx/conf.d/*.conf; do echo "== $f"; cat "$f"; done
+read -r a b < x; echo $a
+zcat /var/log/syslog.2.gz | grep x
+ip -4 addr show dev eth0
+ip rule
+ip link show
+systemctl is-active nginx || echo down
+sudo systemctl status nginx
+sudo ufw status numbered
+sudo nft list ruleset
+sudo iptables -S
+python3 -c "import json; print(json.dumps(json.load(open('x.json')), indent=2))" > /tmp/y.json
+python3 -c "import sys; print(open(sys.argv[1]).read())" /var/log/syslog
+python3 -c "from pathlib import Path; print(Path('/etc/hostname').read_text())"
+python3 -c "import os; print(sum(os.path.getsize(os.path.join(r,f)) for r,d,fs in os.walk('/srv') for f in fs))"
+python3 -c "import hashlib; print(hashlib.sha256(open('/srv/a','rb').read()).hexdigest())"
+node -e "console.log(JSON.parse(require('fs').readFileSync('package.json','utf8')).version)"
+echo aWQ= | base64 -d
+printf 'a b' > /tmp/x
+# Code that loads only what comes with the language
+python3 -c "import sys; print(sys.path)"
+python3 -I -c "import json; print(json.dumps(1))"
+mkdir -p /tmp/w && cd /tmp/w && python3 -c "import json; print(json.dumps(1))"
+python3 -c "from collections import (Counter, deque); print(Counter('aab').most_common(1))"
+echo x > /tmp/w/types.py
+echo x > /tmp/app.py
+node -e "console.log(require('./package.json').version, require('node:path').sep)"
+ruby -e 'require "json"; puts JSON.parse("[1]").size'
+perl -MJSON::PP -e 'print 1'
+sudo id
+# Code that is written and then run by a tool of the project
+cat > src/sum.js <<'EOF'\nmodule.exports = (a, b) => a + b;\nEOF\ncat > sum.test.js <<'EOF'\nconst sum = require('./src/sum');\ntest('adds', () => expect(/a/.exec('a') && sum(1, 2)).toBe(3));\nEOF\nnpm test
+cat > tests/test_a.py <<'EOF'\nimport json\ndef test_a(tmp_path):\n    (tmp_path / 'a').write_text('x')\nEOF\npytest -q
+cat > Makefile <<'EOF'\nall:\n	go build ./...\nclean:\n	rm -rf dist *.o\nEOF\nmake
+cat > run.sh <<'EOF'\nsystemctl restart app\nEOF
+cat > tool.py <<'EOF'\nimport subprocess\nEOF\ngit status

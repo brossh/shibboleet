@@ -1,0 +1,36 @@
+[package]
+name = "netscan"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+smb = ["dep:pavao", "dep:remotefs-smb"]
+
+[dependencies]
+platform = { package = "brossh-platform", path = "../platform" }
+ipnet = "2.12"
+if-addrs = "0.14"
+surge-ping = "0.9"
+tokio = { version = "1", features = ["rt", "macros", "sync", "time", "net"] }
+tokio-util = "0.7"
+futures = "0.3"
+dns-lookup = "4.0.2"
+simple-dns = "0.13.1"
+socket2 = "0.6"
+mac_oui = { version = "0.4.11", features = ["with-db"] }
+
+zeroize = "1.9"
+
+[target.'cfg(not(windows))'.dependencies]
+pavao = { version = "0.3.1", optional = true }
+remotefs-smb = { version = "1.0.0", default-features = false, features = ["pavao"], optional = true }
+pnet = "0.35"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock",
+] }

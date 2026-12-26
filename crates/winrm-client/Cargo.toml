@@ -1,0 +1,24 @@
+[package]
+name = "winrm-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.95"
+
+[dependencies]
+async-trait = "0.1"
+psrp-rs = { path = "../../third_party/psrp-rs" }
+# The post-quantum key exchange (X25519 with ML-KEM-768) is offered first.
+rustls = { version = "0.23", default-features = false, features = ["prefer-post-quantum"] }
+rustls-platform-verifier = "0.7"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "net", "rt", "sync", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+unicode-width = "0.2"
+zeroize.workspace = true
+
+[dev-dependencies]
+ftp-client = { path = "../ftp-client", features = ["testing"] }
+psrp-rs = { path = "../../third_party/psrp-rs", features = ["stdio"] }
+tokio = { version = "1", features = ["process", "rt-multi-thread"] }

@@ -1,0 +1,491 @@
+
+use crate::automation::Area as _;
+use crate::i18n::tr;
+use crate::{core::Core, mcp::ListenerStatus, theme::Tokens};
+use egui::{RichText, Ui};
+use std::{net::SocketAddr, sync::Arc};
+
+pub struct McpPanel {
+    pub open: bool,
+    address: String,
+    network: bool,
+    reveal: bool,
+    confirm_start: bool,
+    confirm_regenerate: bool,
+    error: Option<String>,
+    assistants: crate::assistants_ui::AssistantsPanel,
+}
+impl Default for McpPanel {
+    fn default() -> Self {
+        Self {
+            open: false,
+            address: "127.0.0.1:8765".into(),
+            network: false,
+            reveal: false,
+            confirm_start: false,
+            confirm_regenerate: false,
+            error: None,
+            assistants: Default::default(),
+        }
+    }
+}
+impl McpPanel {
+    pub fn open(&mut self, core: &Core) {
+        self.address = core
+            .mcp_status()
+            .address
+            .map(|a| a.to_string())
+            .or(core.app_settings().mcp_http_addr)
+            .unwrap_or_else(|| "127.0.0.1:8765".into());
+        self.network = self
+            .address
+            .parse::<SocketAddr>()
+            .is_ok_and(|a| !a.ip().is_loopback());
+        self.reveal = false;
+        self.error = None;
+        self.open = true;
+    }
+    pub fn show(&mut self, ctx: &egui::Context, t: &Tokens, core: &Arc<Core>) {
+        if !self.open {
+            return;
+        }
+        let mut open = self.open;
+        crate::dialogs::Dialog::new(tr("AI assistant connection (MCP)"))
+            .open(&mut open)
+            .default_width(580.0)
+            .default_height(620.0)
+            
+            
+            .show(ctx, |ui| {
+                ui.spacing_mut().text_edit_width = ui.available_width();
+                egui::ScrollArea::vertical().id_salt("mcp-fields")
+                    .max_height((ui.available_height() - 70.0).max(120.0))
+                    .show(ui, |ui| self.contents(ui, t, core)).anchor(ui, "mcp.body");
+                crate::dialogs::footer(ui, |ui| {
+                    if crate::automation::named(ui.add(crate::dialogs::secondary(tr("Close"))), "mcp_ui.close").clicked() {
+                        ui.close_kind(egui::UiKind::Window);
+                    }
+                });
+            });
+        self.open = open;
+        if !open {
+            self.reveal = false;
+            self.confirm_start = false;
+            self.confirm_regenerate = false;
+            self.assistants.close();
+        }
+    }
+    pub(crate) fn contents(&mut self, ui: &mut Ui, t: &Tokens, core: &Arc<Core>) {
+        let status = core.mcp_status();
+        ui.label(tr("MCP lets an AI assistant running on this machine use your saved SSH profiles, terminals and files."));
+        ui.label(tr("Keep Shibboleet running and unlock the vault when needed. You see every action in the agent panel and can pause agents at any time."));
+        ui.add_space(12.0);
+        let mut toggle = None;
+        ui.horizontal(|ui| {
+            let response = ui
+                .add_enabled_ui(!status.busy, |ui| switch(ui, t, status.address.is_some()))
+                .inner;
+            if response.clicked() {
+                self.error = None;
+                if status.address.is_some() {
+                    core.change_mcp(None, false);
+                } else if self.network {
+                    self.confirm_start = true;
+                } else {
+                    self.start(core);
+                }
+            }
+            toggle = Some(response);
+            ui.vertical(|ui| {
+                ui.strong(tr("Allow HTTP connections"));
+                if status.busy {
+                    ui.horizontal(|ui| {
+                        crate::classic::busy(ui);
+                        ui.label(tr("Applying change…"));
+                    });
+                } else {
+                    let label = ui.label(status_line(&status));
+                    ui.ctx().accesskit_node_builder(label.id, |node| {
+                        node.set_live(egui::accesskit::Live::Polite)
+                    });
+                }
+            });
+        });
+        if let Some(response) = toggle {
+            let description = self
+                .error
+                .as_deref()
+                .or(status.error.as_deref())
+                .unwrap_or(tr("The switch starts or stops the HTTP listener immediately."));
+            ui.ctx().accesskit_node_builder(response.id, |node| {
+                node.set_description(format!("{}. {description}", status_line(&status)))
+            });
+        }
+        if let Some(error) = self.error.as_ref().or(status.error.as_ref()) {
+            crate::automation::problem(&ui.colored_label(t.danger, tr!("Could not enable MCP: {error}", error = crate::i18n::shown(error))));
+        }
+        if status.busy {
+            ui.ctx()
+                .request_repaint_after(std::time::Duration::from_millis(50));
+        }
+        ui.add_space(8.0);
+        let endpoint = status.address.map(|a| format!("http://{a}/mcp"));
+        self.assistants.show(ui, t, core, endpoint.as_deref());
+        ui.add_space(8.0);
+        crate::widgets::group_box(ui, tr("What an assistant may do"), t.card, |ui| {
+            for (what, text) in [
+                (tr("At once"), tr("Connect to saved profiles, run commands in the terminal you see that only look or write only to temporary folders and to folders you opened, read files, and download to the agent folder.")),
+                (tr("Only after you allow it"), tr("Programs and scripts Shibboleet does not know, writes elsewhere, dangerous commands, deletions, uploads, permissions, tunnels, and changes with root rights. Shibboleet reads an unknown script before it runs. Until the session ends you can allow one folder, one program, or one script as long as its contents stay the same.")),
+                (tr("Never"), tr("See saved passwords and keys, unlock the vault, accept host keys, or change profiles and settings.")),
+            ] {
+                ui.strong(what);
+                ui.add(egui::Label::new(text).wrap());
+            }
+            ui.strong(tr("Kept from the assistant"));
+            ui.add(egui::Label::new(tr("Passwords, keys and tokens in output and files, where they can be recognised. Reading files that hold secrets, such as private keys or .env, waits for you.")).wrap());
+            ui.weak(tr("The check of commands is a help, not a guarantee. Limit what the server account may do."));
+        });
+        ui.add_space(8.0);
+        crate::widgets::group_box(ui, tr("Who can connect?"), t.card, |ui| {
+        ui.add_enabled_ui(!status.busy && status.address.is_none(), |ui| {
+            if crate::automation::named(crate::classic::radio_value(ui, &mut self.network, false, tr("This computer only (recommended)")), "mcp.local").changed() {
+                self.address = "127.0.0.1:8765".into();
+                self.confirm_start = false;
+            }
+            ui.label(tr("An assistant on this machine connects over plain HTTP on 127.0.0.1. A token is required. Other local applications with the token can also connect."));
+            if crate::automation::named(crate::classic::radio_value(ui, &mut self.network, true, tr("Local network / other machines")), "mcp.network").changed() {
+                self.address.clear();
+                self.confirm_start = false;
+            }
+            ui.label(tr("Choose this machine's network IP address and port explicitly. A token is required."));
+            crate::dialogs::field(ui, tr("Listen address (IP:port)"), |ui, label| {
+                crate::automation::field(ui.add(egui::TextEdit::singleline(&mut self.address).hint_text("192.168.1.10:8765")), "mcp_ui.contents.address").labelled_by(label)
+            });
+        });
+        if status.address.is_some() {
+            ui.weak(tr("Turn off HTTP connections before changing the address or mode."));
+        }
+        if self.network {
+            crate::automation::problem(&ui.colored_label(t.warning, tr("Anyone who can reach this port and has the token can do what an assistant may do. Plain HTTP does not encrypt the token or traffic. Use only a trusted network or an encrypted tunnel.")));
+        }
+        if self.confirm_start {
+            crate::widgets::group_box(ui, "", t.card, |ui| {
+                ui.strong(tr!("Allow network access on {}?", self.address));
+                ui.label(
+                    tr("Anyone who reaches this port and has the token can do what an assistant may do."),
+                );
+                crate::dialogs::footer(ui, |ui| {
+                    if crate::automation::named(ui.add(crate::dialogs::danger(ui, crate::icons::SHIELD, tr("Allow network access"))), "mcp_ui.contents.allow_network_access").clicked() {
+                        self.confirm_start = false;
+                        self.start(core);
+                    }
+                    if crate::automation::named(ui.add(crate::buttons::Button::new(crate::icons::XMARK, tr("Cancel network access"))), "mcp_ui.contents.cancel_network_access").clicked() {
+                        self.confirm_start = false;
+                    }
+                });
+            });
+        }
+        });
+        ui.add_space(8.0);
+        crate::widgets::group_box(ui, tr("Connect an assistant"), t.card, |ui| {
+        let endpoint = status.address.map(|a| format!("http://{a}/mcp"));
+        ui.label(tr("HTTP endpoint: paste this address into an assistant that supports Streamable HTTP, then add the Authorization header below."));
+        if let Some(endpoint) = &endpoint {
+            copy_detail(ui, tr("Copy endpoint"), endpoint, "mcp.endpoint.copy");
+        } else {
+            ui.label(tr("No HTTP endpoint is listening. Turn on HTTP connections to get its address."));
+        }
+        ui.label(tr("Common token: this secret grants access. In the assistant's HTTP headers use Authorization: Bearer YOUR_TOKEN."));
+        match audit::observe(core.mcp_token(), "mcp", "contents", file!(), line!()) {
+            Ok(token) => {
+                ui.horizontal_wrapped(|ui| {
+                    if self.reveal {
+                        ui.monospace(token.secret());
+                    } else {
+                        ui.monospace("••••••••••••••••");
+                    }
+                    if ui
+                        .add(crate::buttons::Button::new(if self.reveal { crate::icons::EYE_SLASH } else { crate::icons::EYE }, if self.reveal {
+                            tr("Hide token")
+                        } else {
+                            tr("Reveal token")
+                        }).anchor("mcp.token.visibility"))
+                        .clicked()
+                    {
+                        self.reveal = !self.reveal;
+                    }
+                    if ui.add(crate::buttons::Button::new(crate::icons::COPY, tr("Copy token")).anchor("mcp.token.copy")).clicked() {
+                        ui.ctx().copy_text(token.secret().to_owned());
+                    }
+                    if ui
+                        .add_enabled(!status.busy, crate::buttons::Button::new(crate::icons::KEY, tr("Regenerate token")).anchor("mcp.token.regenerate"))
+                        .clicked()
+                    {
+                        self.confirm_regenerate = true;
+                        self.reveal = false;
+                    }
+                });
+            }
+            Err(e) => {
+                crate::automation::problem(&ui.colored_label(t.danger, tr!("Cannot read access token: {e}", e)));
+            }
+        }
+        if self.confirm_regenerate {
+            crate::widgets::group_box(ui, "", t.card, |ui| {
+                ui.strong(tr("Replace the access token?"));
+                ui.label(tr("Existing agents will stop working until you give them the new token. Active HTTP connections will close."));
+                crate::dialogs::footer(ui, |ui| {
+                    if crate::automation::named(ui.add(crate::dialogs::danger(ui, crate::icons::SHIELD, tr("Replace token"))), "mcp.replace").clicked() {
+                        self.confirm_regenerate = false;
+                        core.change_mcp(status.address.map(|a| a.to_string()), true);
+                    }
+                    if crate::automation::named(ui.add(crate::buttons::Button::new(crate::icons::KEY, tr("Keep token"))), "mcp.keep").clicked() { self.confirm_regenerate = false; }
+                });
+            });
+        }
+        let example = ui.collapsing(tr("Example: HTTP client configuration"), |ui| {
+            ui.label(tr("For assistants that support Streamable HTTP, use the endpoint above and the header Authorization: Bearer YOUR_TOKEN. Replace YOUR_TOKEN privately; no real token is included in this example."));
+            let config = serde_json::json!({"mcpServers":{"shibboleet":{"url":"http://127.0.0.1:8765/mcp","headers":{"Authorization":"Bearer YOUR_TOKEN"}}}});
+            copy_detail(ui, tr("Copy example"), &serde_json::to_string_pretty(&config).unwrap_or_default(), "mcp.example.copy");
+        });
+        crate::automation::mark(&example.header_response, "mcp.example");
+        });
+        ui.add_space(8.0);
+        crate::widgets::group_box(ui, tr("Listener status"), t.card, |ui| {
+        ui.label(status_line(&status));
+        if let Some(error) = &status.error {
+            ui.label(tr!("Last listener error: {error}", error = crate::i18n::shown(error)));
+        } else {
+            ui.label(tr("Last listener error: none"));
+        }
+        });
+    }
+    fn start(&mut self, core: &Arc<Core>) {
+        match audit::observe(
+            self.address.parse::<SocketAddr>(),
+            "mcp",
+            "start",
+            file!(),
+            line!(),
+        ) {
+            Ok(address) if self.network || address.ip().is_loopback() => {
+                core.change_mcp(Some(address.to_string()), false)
+            }
+            Ok(_) => {
+                self.error = Some(
+                    tr("Choose local network mode and confirm access to use a non-loopback address.")
+                        .into(),
+                )
+            }
+            Err(_) => {
+                self.error =
+                    Some(tr("Enter an IP address and port, for example 127.0.0.1:8765.").into())
+            }
+        }
+    }
+}
+fn status_line(status: &ListenerStatus) -> String {
+    status
+        .address
+        .map(|a| tr!("Running on {a}", a))
+        .unwrap_or_else(|| tr("Stopped").into())
+}
+fn copy_detail(ui: &mut Ui, label: &str, value: &str, path: &str) {
+    ui.horizontal_wrapped(|ui| {
+        ui.add(egui::Label::new(RichText::new(value).monospace()).wrap());
+        if crate::automation::named(ui.add(crate::buttons::Button::new(crate::icons::COPY, label)), path).clicked() {
+            ui.ctx().copy_text(value.to_owned());
+        }
+    });
+}
+fn switch(ui: &mut Ui, t: &Tokens, on: bool) -> egui::Response {
+    let size = egui::vec2(72.0, crate::dialogs::CONTROL_HEIGHT);
+    let (rect, mut response) = ui.allocate_exact_size(size, egui::Sense::click());
+    crate::automation::mark(&response, "mcp.http");
+    if response.clicked() {
+        response.mark_changed();
+    }
+    response.widget_info(|| {
+        egui::WidgetInfo::selected(
+            egui::Role::CheckBox,
+            ui.is_enabled(),
+            on,
+            tr("Allow HTTP connections"),
+        )
+    });
+    let face = rect.shrink(1.0);
+    ui.painter().rect_filled(face, 0.0, t.chrome);
+    crate::classic::bevel(ui, face, on);
+    let lamp = egui::Rect::from_center_size(face.left_center()+egui::vec2(12.0,0.0), egui::Vec2::splat(11.0));
+    ui.painter().rect_filled(lamp, 0.0, if on { egui::Color32::from_rgb(0,200,80) } else { t.text_faint });
+    crate::classic::bevel(ui, lamp, true);
+    ui.painter().text(face.center()+egui::vec2(6.0,0.0), egui::Align2::CENTER_CENTER,
+        if on { tr("ON") } else { tr("OFF") }, crate::theme::semibold(12.0), t.text);
+    response
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use egui_kittest::{
+        kittest::{NodeT, Queryable},
+        Harness,
+    };
+    use std::time::{Duration, Instant};
+
+    fn setup() -> (tempfile::TempDir, tokio::runtime::Runtime, Arc<Core>) {
+        let dir = tempfile::tempdir().unwrap();
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(1)
+            .enable_all()
+            .build()
+            .unwrap();
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let core = Core::new(
+            crate::paths::Paths::under(dir.path()),
+            rt.handle().clone(),
+            tx,
+        )
+        .unwrap();
+        (dir, rt, core)
+    }
+    fn harness(core: Arc<Core>, address: String) -> Harness<'static, McpPanel> {
+        let mut panel = McpPanel::default();
+        panel.open(&core);
+        panel.address = address;
+        Harness::builder()
+            .with_context_setup(crate::theme::install_fonts)
+            .with_size([800.0, 1800.0])
+            .build_ui_state(
+                move |ui, panel: &mut McpPanel| {
+                    panel.contents(ui, &Tokens::get(ui.ctx()), &core);
+                },
+                panel,
+            )
+    }
+    fn settle(h: &mut Harness<'_, McpPanel>, core: &Core) {
+        h.run_steps(2);
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while core.mcp_status().busy {
+            assert!(Instant::now() < deadline, "MCP transition did not finish");
+            std::thread::sleep(Duration::from_millis(5));
+            h.run_steps(1);
+        }
+        h.run_steps(2);
+    }
+    fn toggle(h: &Harness<'_, McpPanel>) {
+        h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "Allow HTTP connections")
+            .click();
+    }
+
+    #[test]
+    fn panel_switch_binds_and_drops_a_real_listener() {
+        let (_dir, rt, core) = setup();
+        let mut h = harness(core.clone(), "127.0.0.1:0".into());
+        h.run_steps(2);
+        assert_eq!(h.get_all_by_label("Stopped").count(), 2);
+        toggle(&h);
+        settle(&mut h, &core);
+        let address = core.mcp_status().address.expect("bound listener");
+        assert!(std::net::TcpStream::connect(address).is_ok());
+        assert!(core.app_settings().mcp_http_addr.is_some());
+        
+        h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "Allow HTTP connections")
+            .focus();
+        h.key_press(egui::Key::Space);
+        settle(&mut h, &core);
+        assert!(core.mcp_status().address.is_none());
+        assert!(std::net::TcpStream::connect(address).is_err());
+        assert!(core.app_settings().mcp_http_addr.is_none());
+        rt.block_on(core.stop_mcp());
+    }
+
+    #[test]
+    fn panel_failed_bind_is_off_and_explains_the_error() {
+        let (_dir, _rt, core) = setup();
+        let occupied = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let mut h = harness(core.clone(), occupied.local_addr().unwrap().to_string());
+        h.run_steps(2);
+        toggle(&h);
+        settle(&mut h, &core);
+        let status = core.mcp_status();
+        assert!(status.address.is_none());
+        let error = status.error.unwrap();
+        h.get_by_label(&format!("Could not enable MCP: {error}"));
+        let node =
+            h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "Allow HTTP connections");
+        assert_eq!(
+            node.accesskit_node().toggled(),
+            Some(egui::accesskit::Toggled::False)
+        );
+        assert!(node
+            .accesskit_node()
+            .description()
+            .unwrap()
+            .contains(&error));
+    }
+
+    #[test]
+    fn panel_masks_token_and_confirmed_rotation_revokes_old_credentials() {
+        let (_dir, rt, core) = setup();
+        let mut h = harness(core.clone(), "127.0.0.1:0".into());
+        h.run_steps(2);
+        let old = core.mcp_token().unwrap();
+        assert_eq!(h.query_all_by_label(old.secret()).count(), 0);
+        h.get_by_label("••••••••••••••••");
+        h.get_by_label("Reveal token").click();
+        h.run_steps(2);
+        h.get_by_label(old.secret());
+        toggle(&h);
+        settle(&mut h, &core);
+        let address = core.mcp_status().address.unwrap();
+        assert!(rt
+            .block_on(crate::mcp::tests::request(address, Some(old.secret())))
+            .unwrap()
+            .starts_with("HTTP/1.1 200"));
+        h.get_by_label("Regenerate token").click();
+        h.run_steps(2);
+        assert_eq!(
+            core.mcp_token().unwrap().secret(),
+            old.secret(),
+            "confirmation must precede replacement"
+        );
+        assert_eq!(h.query_all_by_label(old.secret()).count(), 0);
+        h.get_by_label("Existing agents will stop working until you give them the new token. Active HTTP connections will close.");
+        h.get_by_label("Replace token").click();
+        settle(&mut h, &core);
+        let new = core.mcp_token().unwrap();
+        assert_ne!(new.secret(), old.secret());
+        assert!(rt
+            .block_on(crate::mcp::tests::request(address, Some(old.secret())))
+            .unwrap()
+            .starts_with("HTTP/1.1 401"));
+        assert!(rt
+            .block_on(crate::mcp::tests::request(address, Some(new.secret())))
+            .unwrap()
+            .starts_with("HTTP/1.1 200"));
+        assert_eq!(h.query_all_by_label(new.secret()).count(), 0);
+        rt.block_on(core.stop_mcp());
+    }
+
+    #[test]
+    fn network_mode_requires_confirmation_and_local_mode_rejects_non_loopback() {
+        let (_dir, _rt, core) = setup();
+        let mut h = harness(core.clone(), "0.0.0.0:0".into());
+        h.run_steps(2);
+        toggle(&h);
+        h.run_steps(2);
+        assert!(core.mcp_status().address.is_none());
+        assert!(h.state().error.is_some());
+        h.get_by_label("Local network / other machines").click();
+        h.run_steps(2);
+        h.state_mut().address = "127.0.0.1:0".into();
+        toggle(&h);
+        h.run_steps(2);
+        h.get_by_label("Allow network access");
+        assert!(core.mcp_status().address.is_none());
+        h.get_by_label("Cancel network access").click();
+        h.run_steps(2);
+        assert!(core.mcp_status().address.is_none());
+    }
+}

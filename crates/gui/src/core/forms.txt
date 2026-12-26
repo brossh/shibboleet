@@ -1,0 +1,247 @@
+# Commands that only look. One form per line: names | options | words.
+# Options: "abc" are letters without a value, "n:" takes one, "n?" may have one glued on,
+# "--name", "--name:" and "--name?" (only with =), "-name" and "-name:" for programs with
+# long names behind one dash, "N" allows -20 or +20. What is not named here is not known.
+# Words: "*" any, "0" none, "<2" fewer than 2, "=a,b c" the first words have to be one of these.
+ls dir vdir | aAbBcCdDfFgGhHiklLmnNopqQrRsStuUvxXzZ1 w: T: I: --all --almost-all --author --escape --block-size: --color? --directory --classify? --file-type --format: --full-time --group-directories-first --human-readable --si --inode --ignore: --hide: --literal --numeric-uid-gid --reverse --recursive --size --sort: --time: --time-style: --dereference --context --hyperlink? --no-group --width: --help --version | *
+cat tac rev | AbeEnstTuv r s: --show-all --number --number-nonblank --squeeze-blank --show-ends --show-tabs --show-nonprinting --before --regex --separator: --help --version | *
+head tail | qvzfFr N n: c: s: --lines: --bytes: --quiet --silent --verbose --follow? --retry --pid: --sleep-interval: --max-unchanged-stats: --zero-terminated --help --version | *
+grep egrep fgrep zgrep zegrep zfgrep xzgrep bzgrep zstdgrep | abcEFGhHiIlLnoPqrRsTUvVwxyzZ N A: B: C: D: d: e: f: m: --after-context: --before-context: --context? --basic-regexp --binary --binary-files: --byte-offset --color? --colour? --count --devices: --directories: --exclude: --exclude-dir: --exclude-from: --extended-regexp --file: --files-with-matches --files-without-match --fixed-strings --ignore-case --include: --initial-tab --invert-match --label: --line-buffered --line-number --line-regexp --max-count: --no-filename --no-ignore-case --no-messages --null --null-data --only-matching --perl-regexp --quiet --silent --recursive --dereference-recursive --regexp: --text --with-filename --word-regexp --help --version | *
+stat | LfZt c: --format: --printf: --dereference --file-system --terse --cached: --help --version | *
+df | ahHiklPTv B: t: x: --all --block-size: --human-readable --si --inodes --local --no-sync --output? --portability --print-type --total --type: --exclude-type: --help --version | *
+du | 0abcDHhklLmPsSx B: d: t: X: --all --apparent-size --block-size: --bytes --count-links --dereference --exclude: --exclude-from: --human-readable --inodes --max-depth: --null --one-file-system --separate-dirs --si --summarize --threshold: --time? --time-style: --total --help --version | *
+free | bkmghtlvwL s: c: --bytes --kibi --mebi --gibi --tebi --kilo --mega --giga --human --si --lohi --total --wide --line --seconds: --count: --help --version | 0
+uptime | psV --pretty --since --version --help | 0
+uname | asnrvmpio --all --kernel-name --nodename --kernel-release --kernel-version --machine --processor --hardware-platform --operating-system --help --version | 0
+id groups whoami logname users | aGgnruzZ --group --groups --name --real --user --zero --context --help --version | *
+pwd | LP --logical --physical --help --version | 0
+locale | acmkv --all-locales --charmaps --category-name --keyword-name --verbose --help --version | *
+last lastb | adFiRwx f: n: s: t: p: N --fullnames --hostlast --dns --ip --limit: --nohostname --since: --until: --present: --system --file: --time-format: --fulltimes --help --version | *
+who w pinky | abdHlmpqrsTtuhfioVw --all --boot --count --heading --ips --login --lookup --mesg --users --no-header --short --from --old-style --ip-addr --container --pids --help --version | *
+getent | iAs: --no-idn --service: --help --version | *
+ps | aAcdefFgGHhjklLmMNOopPqrsStTuUvVwxXyZzEnC p: o: O: u: U: g: G: C: t: k: q: s: --pid: --ppid: --quick-pid: --sort: --forest --format: --no-headers --no-heading --headers --cols: --columns: --width: --lines: --rows: --user: --User: --group: --Group: --sid: --tty: --deselect --cumulative --context --info --help? --version | *
+pstree | aAcghGlnpsSTtuUZ H: N: C: --arguments --ascii --show-pids --show-pgids --long --numeric-sort --show-parents --hide-threads --unicode --uid-changes --version | *
+pgrep | acfilnoOvwxrAH d: g: G: P: s: t: u: U: F: r: --delimiter: --list-name --list-full --full --count --inverse --exact --newest --oldest --parent: --pgroup: --group: --session: --terminal: --euid: --uid: --ignore-case --lightweight --older: --runstates: --help --version | *
+pidof | csx o: S: --help --version | *
+pmap | xXdqpc A: --extended --device --quiet --show-path --help --version | *
+netstat | aceglnNopPrstuvVwWCFi46xZ M A: --all --listening --numeric --numeric-hosts --numeric-ports --programs --route --interfaces? --groups --statistics --tcp --udp --udplite --sctp --raw --unix --timers --wide --continuous --verbose --extend --symbolic --inet --inet6 --help --version | *
+ss | aeEilmnoOpPrsStuvVwxZHbM0467T f: A: --all --listening --numeric --resolve --options --extended --memory --processes --info --summary --tos --cgroup --tipcinfo --context --contexts --ipv4 --ipv6 --packet --tcp --udp --dccp --raw --unix --sctp --vsock --family: --query: --socket: --no-header --oneline --events --bpf --inet-sockopt --threads --help --version | *
+lsof | abhlnNoOPRtUvVwXKMCE c: d: F? g? i? p: s? S? T? u: r? x? +c: +d: +D: +L? +f? | *
+echo | neE | *
+true false : yes | --help --version | *
+wc | clmLw --bytes --chars --lines --max-line-length --words --total: --files0-from: --help --version | *
+cut | nsz b: c: d: f: --bytes: --characters: --delimiter: --fields: --only-delimited --complement --output-delimiter: --zero-terminated --help --version | *
+tr | cCdst --complement --delete --squeeze-repeats --truncate-set1 --help --version | *
+nl fold fmt paste join expand unexpand pr | bcdfhilmnpqstuzaevE1 b: d: f: h: i: l: n: s: v: w: t: p: g: j: o: 1: 2: 3: T: --body-numbering: --bytes --characters --spaces --width: --serial --delimiters: --zero-terminated --tabs: --all --first-only --initial --number-format: --number-separator: --number-width: --uniform-spacing --split-only --prefix: --ignore-case --header --check-order --nocheck-order --help --version | *
+column | exntJLdmeR c: s: o: N: H: R: T: E: W: n: O: C: r: i: p: --table --json --separator: --output-separator: --table-columns: --table-name: --table-right: --table-truncate: --table-wrap: --table-hide: --table-noheadings --output-width: --fillrows --keep-empty-lines --help --version | *
+md5sum sha1sum sha224sum sha256sum sha384sum sha512sum b2sum cksum sum shasum md5 | bctwzrsqU a: l: --algorithm: --length: --untagged --raw --base64 --binary --text --tag --check --ignore-missing --quiet --status --strict --warn --zero --help --version | *
+realpath readlink basename dirname | aefLmnPqsvz s: --canonicalize --canonicalize-existing --canonicalize-missing --logical --physical --quiet --silent --no-newline --verbose --zero --relative-to: --relative-base: --strip --no-symlinks --multiple --suffix: --help --version | *
+file | bcdhiklLnNprsSvzZ0 e: F: f: m: P: --brief --mime --mime-type --mime-encoding --dereference --no-dereference --keep-going --uncompress --special-files --extension --separator: --files-from: --raw --help --version | *
+lsblk | aAbdDfiJlmMnNOpPrsStVyz e: I: o: x: w: T? E: --all --ascii --bytes --nodeps --discard --exclude: --fs --include: --json --list --merge --noheadings --output: --output-all --pairs --paths --perms --raw --scsi --inverse --topology --tree? --sort: --zoned --help --version | *
+lscpu lsmod lsns lsipc lslocks lslogins ipcs lspci lsusb lsattr | aAbBcCdDefFgGhiJklLmMnNopPqQrRstTuvVWxXyzZ e? p? s: d: D: i: o: t: k: --all --online --offline --bytes --caches? --extended? --json --hex --physical --parse? --output-all --output: --noheadings --notruncate --raw --list --pid: --task: --type: --verbose --tree --user: --time --creator --limits --summary --group: --users --help --version | *
+vmstat iostat mpstat | abcdfghkmnpstwxyzNPS n: p: S: P: j: o: g: I: d: --active --forks --slabs --one-header --stats --disk --partition: --unit: --wide --timestamp --human --pretty --dec: --help --version | *
+nproc arch | --all --ignore: --help --version | 0
+findmnt | AabcCdDefFhiJklMmnNOPrRsUuvVy O: o: S: T: t: M: N: p? w: --all --ascii --bytes --df --fstab --mtab --kernel --json --list --noheadings --output: --output-all --options: --pairs --raw --real --pseudo --source: --target: --mountpoint: --types: --tree --uniq --submounts --verify --evaluate --first-only --invert --nofsroot --notruncate --help --version | *
+test [ | N abcdefghknoprstuvwxzGLNOS | *
+seq | w f: s: N --equal-width --format: --separator: --help --version | *
+sleep | --help --version | *
+diff cmp comm | abBcdeEfilnNpqrstTuwyxz123 I: C: U: D: F: W: L: S: x: X: i: n: N --brief --report-identical-files --context? --unified? --ed --normal --rcs --side-by-side --width: --left-column --suppress-common-lines --show-c-function --show-function-line: --label: --expand-tabs --initial-tab --tabsize: --recursive --no-dereference --new-file --unidirectional-new-file --ignore-file-name-case --starting-file: --from-file: --to-file: --ignore-case --ignore-tab-expansion --ignore-trailing-space --ignore-space-change --ignore-all-space --ignore-blank-lines --ignore-matching-lines: --text --strip-trailing-cr --exclude: --exclude-from: --minimal --speed-large-files --color? --print-bytes --bytes: --ignore-initial: --verbose --quiet --silent --check-order --nocheck-order --output-delimiter: --total --zero-terminated --help --version | *
+od hexdump hd strings | abcdfilosvxCe8 A: j: N: S? t: w? n: e: T: --all --bytes: --radix: --skip-bytes: --read-bytes: --format: --width? --output-duplicates --canonical --no-squeezing --length: --skip: --encoding: --print-file-name --help --version | *
+getfacl getcap getfattr | acdeEhnpPrRstLv m: n: e: --access --default --omit-header --all-effective --no-effective --skip-base --recursive --logical --physical --tabular --numeric --absolute-names --dump --name: --match: --encoding: --help --version | *
+which whereis type whatis apropos | aAbBmMpPsStufglrdhkwV s: --all --skip-alias --skip-functions --long --help --version | *
+nslookup | -type: -query: -class: -timeout: -port: -debug -norecurse -vc -version | *
+host | aCdilrsTvVwU46 c: m: N: p: R: t: W: | *
+dig drill | 46hkmqruv b: c: p: q: t: x: +trace +short +noall +answer +nocomments +noquestion +stats +nostats +dnssec +tcp +notcp +norecurse +recurse +multiline +noauthority +noadditional +additional +authority +comments +cmd +nocmd +time: +timeout: +tries: +retry: +bufsize: +nssearch +identify +ttlid +nottlid +edns: +subnet: +noedns +ignore +qr +nocookie +norec +noanswer +rrcomments +crypto +nocrypto +all | *
+whois | HabBcdGKlLmMqrRvx h: p: g: i: s: t: T: --verbose --no-recursion --help --version | *
+ping ping6 | abBdDhLnOqrRUv46H c: i: I: s: t: w: W: M: m: p: Q: S: l: --help | *
+traceroute tracepath traceroute6 mtr | 46abBcdeFhIlnrtTUwz f: g: i: m: N: p: P: q: s: S: t: w: z: A: O: M: c: --icmp --tcp --udp --report --report-wide --report-cycles: --no-dns --show-ips --json --csv --aslookup --interval: --max-ttl: --first-ttl: --port: --help --version | *
+printenv | 0 --null --help --version | *
+hostname | AdfiIsy --fqdn --long --short --domain --ip-address --all-ip-addresses --all-fqdns --help --version | 0
+date | uRI? d: r: --utc --universal --iso-8601? --rfc-3339: --rfc-email --date: --reference: --debug --resolution --help --version | +
+sysctl | aAbeNnqx r: --all --binary --ignore --names --values --pattern: --quiet --deprecated --help --version | sysctl
+sort | bcCdfghiMnrRsuVzm k: S: t: --check? --ignore-leading-blanks --dictionary-order --ignore-case --general-numeric-sort --human-numeric-sort --ignore-nonprinting --month-sort --numeric-sort --random-sort --reverse --sort: --version-sort --batch-size: --key: --merge --stable --buffer-size: --field-separator: --parallel: --unique --zero-terminated --debug --help --version | *
+uniq | cdDiuz f: s: w: --count --repeated --all-repeated? --group? --ignore-case --skip-fields: --skip-chars: --check-chars: --unique --zero-terminated --help --version | <2
+crontab | l u: | 0
+at atq | l q: V | <2
+nft | annNscjyptS --handle --numeric --numeric-priority --numeric-protocol --numeric-time --stateless --service --reversedns --guid --json --terse --check --help --version | =list ruleset,list tables,list table,list chains,list chain,list sets,list set,list maps,list map,list counters,list counter,list flowtables,list meters,list hooks,list limits,list quotas,list quota,list ct | annNscjy --handle --json --numeric --stateless --terse
+iptables ip6tables iptables-legacy ip6tables-legacy iptables-nft ip6tables-nft | nvxw? LS t: --list --list-rules --numeric --verbose --exact --line-numbers --table: --wait? --help --version | tables
+ebtables arptables | nL t: --Ln --Lc --Lx --Lmac2 | tables
+iptables-save ip6tables-save | c t: --counters --table: --version | 0
+find | HLP O? -maxdepth: -mindepth: -name: -iname: -path: -ipath: -wholename: -regex: -iregex: -regextype: -type: -xtype: -size: -mtime: -mmin: -atime: -amin: -ctime: -cmin: -newer: -anewer: -cnewer: -newermt: -newerat: -newerct: -newermm: -newerBt: -not -user: -group: -uid: -gid: -nouser -nogroup -perm: -empty -executable -readable -writable -links: -inum: -samefile: -lname: -ilname: -fstype: -context: -used: -mount -xdev -depth -d -daystart -follow -noleaf -ignore_readdir_race -warn -nowarn -true -false -print -print0 -printf: -ls -prune -quit -o -a -or -and -help -version | *
+dmesg | dehHkLPrStTuwWxJ f: l: s: F: --decode --show-delta --reltime --facility: --human --color? --kernel --level: --nopager --raw --notime --userspace --follow --follow-new --ctime --time-format: --since: --until: --file: --buffer-size: --json --force-prefix --noescape --syslog --help --version | 0
+top | bcHiSsEe1 n: d: p: u: U: o: w? E: e: O v h | top
+command | vV | command
+journalctl | aefkmnqrxlN b? u: t: g: p: n? S: U: o: D: M: _: c: T: F: --all --boot? --catalog --case-sensitive? --cursor: --after-cursor: --show-cursor --directory: --disk-usage --dmesg --facility: --field: --fields --file: --follow --full --grep: --header --help --identifier: --exclude-identifier: --lines? --list-boots --list-catalog --list-namespaces --local-only --machine: --merge --namespace: --no-full --no-hostname --no-pager --no-tail --output: --output-fields: --pager-end --priority: --quiet --reverse --root: --image: --since: --system --truncate-newline --unit: --until: --user --user-unit: --utc --verify --version --invocation: --list-invocations | *
+systemctl | alqrVT n: o: p: P: t: --all --failed --full --help --lines: --no-legend --no-pager --legend: --output: --plain --property: --value --quiet --recursive --reverse --after --before --state: --system --type: --user --version --show-types --with-dependencies --timestamp: --with-dependencies | =|status,show,list-units,list-unit-files,list-timers,list-sockets,list-dependencies,list-jobs,list-machines,list-paths,list-automounts,get-default,is-active,is-enabled,is-failed,is-system-running,cat,help | --no-pager --user --system --no-legend --all alqr --full --plain --failed --quiet --lines: n: --output: o: --type: t: --state: --property: p:
+service rc-service | --status-all --list --exists --resolve -l -e -r | service
+docker podman nerdctl | aqslnftv f: n: s? --all --filter: --format: --last: --latest --no-trunc --quiet --size --details --follow --since: --until: --tail: --timestamps --no-stream --type: --digests --human? --tree --help --version | =|ps,inspect,logs,stats,images,version,info,top,port,diff,history,events,search,container ls,container list,container ps,container inspect,container logs,container top,container port,container stats,container diff,image ls,image list,image inspect,image history,volume ls,volume list,volume inspect,network ls,network list,network inspect,system df,system info,system events,context ls,context show,context inspect,node ls,node ps,node inspect,service ls,service ps,service logs,service inspect,stack ls,stack ps,stack services,buildx ls,buildx version,buildx du,manifest inspect,plugin ls,plugin inspect,secret ls,config ls,pod ls,pod ps,pod inspect,machine ls
+crictl | aqo: n: --all --quiet --output: --name: --state: --tail: --since: --namespace: --pod: --image: --latest --no-trunc | =ps,pods,images,img,logs,info,stats,statsp,version,inspect,inspecti,inspectp,imagefsinfo
+kubectl oc | AfwpR n: o: l: c: L: --all-namespaces --namespace: --output: --selector: --container: --context: --cluster: --all-containers? --follow? --previous? --tail: --since: --since-time: --timestamps? --prefix? --watch? --watch-only? --show-labels? --show-kind? --show-managed-fields? --sort-by: --field-selector: --no-headers? --limit: --limit-bytes: --chunk-size:-found? --max-log-requests: --containers? --recursive? --api-version: --api-group: --namespaced? --verbs: --cached? --short? --client? --for: --types: --request-timeout: --timeout: --minify? --revision: --watch --list --quiet --label-columns: --help | =|get,describe,logs,top,version,explain,events,api-resources,api-versions,cluster-info,wait,rollout status,rollout history,auth can-i,auth whoami,config get-contexts,config current-context,config get-clusters,config get-users,config view,options,help | n: A --namespace: --context: --cluster: --all-namespaces --request-timeout:
+git | git | git
+apt | aqVU t: a: --all-versions --installed --upgradable --manual-installed --verbose --full --names-only --target-release: --no-pager --version --help | =|list,show,policy,search,depends,rdepends,madison | q --no-pager
+apt-cache | aAgfinq --all-versions --names-only --full --installed --recurse --no-all-versions --important | =policy,show,showpkg,showsrc,search,depends,rdepends,madison,stats,pkgnames,unmet,dump
+apt-mark | _ | =showmanual,showauto,showhold,showinstall,showremove
+yum dnf microdnf dnf5 | qvC --quiet --verbose --cacheonly --all --installed --available --extras --updates --upgrades --obsoletes --recent --enabled --disabled --showduplicates --enablerepo: --disablerepo: --repo: --repoid: --security --bugfix --advisory: --advisories: --assumeno --requires --provides --whatprovides: --whatrequires: --resolve --qf: --queryformat: --list --info --summary --reverse --sec-severity: --version --help | =|list,info,search,check-update,repolist,deplist,updateinfo,updateinfo list,updateinfo info,updateinfo summary,provides,whatprovides,grouplist,groupinfo,group list,group info,repoquery,history,history list,history info,module list,module info,repoinfo,check,help | q --quiet C --cacheonly
+zypper | nqvxst r: --non-interactive --quiet --verbose --details --installed-only-installed-only --repo: --type: --match-exact --provides --requires --no-refresh --xmlout --version --help | =search,se,info,if,list-updates,lu,list-patches,lp,repos,lr,packages,pa,patterns,pt,products,pd,services,ls,locks,ll,ps,what-provides,wp,patch-check,pchk | nqx --non-interactive --quiet --no-refresh --xmlout
+rpm | rpm | rpm
+dpkg | lLsSpCVcIW --list --listfiles --status --search --print-avail --audit --verify --contents --info --get-selections --print-architecture --print-foreign-architectures --compare-versions --version --help | dpkg
+dpkg-query debconf-show | lLsSWpf: --list --listfiles --status --search --show --showformat: --print-avail --control-list --control-show --help --version | *
+apk | avdqLRPWstrie --all --description --verbose --depends --rdepends --contents --who-owns --size --installed --upgradable --available --orphaned --quiet --exact --providers --replaces --webpage --license --origin --help --version | =|info,list,search,version,policy,stats,dot,audit | q --quiet
+pacman | Q Qi Ql Qs Qo Qu Qe Qm Qn Qd Qk Qt Qdt Qdtq Qq Qqe Qen Qem Ss Si Sl Sg Fl F V q | pacman
+snap | --all --color: --unicode: --verbose --unit: --abs-time -r | =|list,info,changes,change,tasks,services,find,version,connections,interfaces,logs,model
+flatpak | --app --runtime --all --show-details --user --system --columns: --arch: --version --help | =list,info,search,remotes,remote-ls,remote-info,history,ps | --user --system
+brew | v --json? --versions --formula --cask --installed --verbose --tree --desc | =|list,ls,info,search,outdated,deps,uses,leaves,config,doctor,desc
+sshd nginx | tTvV? | nginx
+ufw | --version | =status,status verbose,status numbered,app list,app info,show raw,show listening,show added,show builtins,show before-rules,show user-rules,show after-rules,show logging-rules,version
+firewall-cmd | --state --list-all --list-all-zones --list-services --list-ports --list-protocols --list-source-ports --list-interfaces --list-sources --list-rich-rules --list-forward-ports --list-icmp-blocks --list-policies --list-all-policies --list-lockdown-whitelist-commands --get-zones --get-default-zone --get-active-zones --get-services --get-icmptypes --get-policies --get-active-policies --get-ipsets --get-helpers --get-log-denied --get-zone-of-interface: --get-zone-of-source: --info-zone: --info-service: --info-policy: --info-ipset: --info-icmptype: --info-helper: --query-service: --query-port: --query-protocol: --query-interface: --query-source: --query-rich-rule: --query-masquerade --query-forward --query-panic --query-lockdown --query-icmp-block: --query-source-port: --query-forward-port: --zone: --policy: --permanent --check-config --quiet --verbose --version --help | firewall
+fail2ban-client | _ | =status,ping,version,banned,get
+hostnamectl | j --static --transient --pretty --json: --help --version | =|status,show | --static --pretty --json: j
+timedatectl | a p: --all --property: --value --no-pager --help --version | =|status,show,list-timezones,timesync-status,show-timesync | --no-pager
+localectl | --no-pager | =|status,list-locales,list-keymaps,list-x11-keymap-layouts,list-x11-keymap-models | --no-pager
+loginctl | ap: n: o: l --all --property: --value --full --no-pager --no-legend --lines: --output: | =|list-sessions,list-users,list-seats,session-status,user-status,seat-status,show-session,show-user,show-seat | --no-pager --all --full --no-legend al
+networkctl | als n: --all --stats --full --lines: --no-pager --no-legend --json: | =|status,list,lldp,cat | --no-pager --no-legend --all --stats al
+resolvectl | 46i: p: t: c: --interface: --protocol: --type: --class: --legend: --no-pager --cache: --search: --json: | =|status,query,service,statistics,dns/2,domain/2,show-cache,show-server-state,llmnr/2,mdns/2,dnssec/2,dnsovertls/2,default-route/2,nta/2 | 46i: --no-pager --interface: --json:
+systemd-resolve | --status --statistics | *
+machinectl | alp: n: o: --all --full --property: --value --lines: --output: --no-pager --no-legend | =|list,status,show,list-images,image-status,show-image | --no-pager --no-legend --all al
+coredumpctl | qrn: S: U: D: 1 --since: --until: --no-pager --no-legend --reverse --json: --field: | =|list,info | --no-pager --no-legend qr1 n:
+busctl | --user --system --list --no-pager --no-legend --unique --acquired --activatable --json: --full | =|list,status,tree,introspect,get-property | --user --system --no-pager --no-legend --list --unique --acquired
+systemd-analyze | Hm --user --system --no-pager --order --require --fuzz: --man? --generators? --iterations: --base-time: --json: --threshold: | =|time,blame,critical-chain,verify,security,calendar,timespan,timestamp,cat-config,unit-paths,unit-files,exit-status,capability,dump | --user --system --no-pager
+systemd-cgls systemd-detect-virt systemd-escape systemd-path systemd-id128 | alkcvrqpmu: --all --full --no-pager --container --vm --chroot --quiet --private-users --escape --unescape --path --template: --suffix: --mangle --unit: --user-unit: --version --help | *
+systemd-cgtop | bpctmir n: d: k P --batch --iterations: --delay: --depth: --order: --recursive: --raw --cpu? | cgtop
+rc-status | aclmrsuCf: --all --crashed --list --manual --servicelist --runlevel --unused --supervised --format: --nocolor --help --version | *
+rc-update | av --all --verbose | =|show
+chkconfig | --list | <2
+nmcli | tm: f: g: e: c: w: --colors: --escape: --fields: --get-values: --mode: --order: --pretty --terse --wait: --overview --active --rescan: --help --version | nmcli
+ip | l: f: -br -brief -c -color -color? -j -json -p -pretty -d -details -s -stats -statistics -o -oneline -4 -6 -a -all -t -r -resolve -ts -tshort -h -human -N -Numeric -M -B -0 -f: -family: -V -Version | ip
+bridge tc | sdjpconrg -s -d -j -p -c -color -details -statistics -json -pretty -br -graph -iec | tc
+ethtool | ethtool | ethtool
+ifconfig | asv | <2
+route | neveFC46N --numeric --extend --verbose --fib --cache --help --version | 0
+arp | anevi: --all --numeric --verbose --device: | <2
+wg | _ | =|show,show all,show interfaces
+iw iwconfig rfkill | --output: --noheadings --help --version | =|dev,list,phy,reg get,info
+ipset | nto: --terse --output: --name | =list,version,save
+conntrack | LCSEp: d: s: f: o: --dump --count --stats --proto: --src: --dst: --state: --sport: --dport: --output: --family: | conntrack
+tcpdump | AbdDefghHIKlLnNOpqStuvxX# c: i: s: y: T: j: Q: B: --interface: --count --number --immediate-mode --snapshot-length: --list-interfaces --direction: --version --help | *
+nc netcat | 46dhnNruvz w: i: p: s: q: | nc
+modinfo | 0F: k: --author --description --license --parameters --filename --field: --set-version: --null | *
+fuser | acimMnsuvV4 6 n: --all --mount --ismountpoint --namespace: --user --verbose --silent --help --version | *
+lvs vgs pvs | aoPv o: O: S: --all --options: --sort: --select: --units: --noheadings --nosuffix --separator: --reportformat: --rows --unquoted --unbuffered --segments --partial --verbose --quiet --readonly --nolocking --help --version | *
+lvdisplay vgdisplay pvdisplay | aAcCmsv --maps --colon --columns --short --verbose --units: --noheadings --readonly --help --version | *
+lvscan vgscan pvscan | --help --version | 0
+blkid | giklo: s: t: L: U: p n: u: --output: --match-tag: --match-token: --label: --uuid: --probe --list-one --help --version | *
+fdisk | lxo: --list --output: --bytes --dump --show-size --json --list-types --verify --list-free --version --help | fdisk
+sgdisk gdisk | p i: L v --print --info: --list-types --verify --version | sgdisk
+parted | lm --list --machine --version --help | parted
+cryptsetup | v q --verbose --dump-json-metadata --help --version | =luksDump,status,isLuks,luksUUID,benchmark
+mdadm | v b --verbose --brief --detail --examine --query --scan --export -D -E -Q -s --help --version | mdadm
+zpool | HLPpvgitxDT? o: --json --version | =|status,list,iostat,get,history,version
+zfs | HprS: s: o: t: d: V: --json --version | =|list,get,version,holds,diff
+btrfs | bhHkmgtTdNi --raw --human-readable --iec --si --kbytes --mbytes --gbytes --tbytes --all-devices --mounted --json | =filesystem df,filesystem show,filesystem usage,filesystem du,fi df,fi show,fi usage,device stats,device usage,dev stats,dev usage,subvolume list,subvolume show,subvolume get-default,scrub status,balance status,qgroup show,inspect-internal dump-super,version
+mount | l t: --show-labels --version --help | 0
+swapon | s --show? --summary --noheadings --raw --bytes --version --help | 0
+losetup | alLJj: O: n --all --list --json --associated: --output: --output-all --noheadings --raw --version --help | 0
+dmsetup | c o: v --columns --noheadings --options: --separator: --tree --target: --verbose --version | =ls,info,status,deps,targets,version
+smartctl | axiHAcn: d: l: g: j --all --xall --info --health --attributes --capabilities --log: --device: --json? --scan --scan-open --nocheck: --get: --format: --version --help | *
+hdparm | Iig --version | *
+nvme | vHo: n: --output-format: --human-readable --namespace-id: --verbose --json | =|list,list-subsys,smart-log,id-ctrl,id-ns,error-log,show-regs,version
+hwclock | rv --show --verbose --version --help | hwclock
+chronyc | nvcN --help --version | =tracking,sources,sourcestats,activity,ntpdata,serverstats,rtcdata,clients
+ntpq | pn4 6 --peers --numeric | <2
+lshw | -short -businfo -class: -C: -json -html -xml -numeric -quiet -sanitize -version | 0
+dmidecode | qs: t: H: u --string: --type: --quiet --handle: --no-sysfs --version --help | 0
+sensors | AufjL --no-adapter --fahrenheit --raw --json --version --help | *
+nvidia-smi | Lqal: i: d: x --list-gpus --query --query-gpu: --query-compute-apps: --query-accounted-apps: --format: --id: --display: --loop: --loop-ms: --help --version | nvsmi
+rocm-smi radeontop | a --showuse --showtemp --showmeminfo: --showall --json | 0
+neofetch | --off --stdout | 0
+getenforce sestatus aa-status apparmor_status | vb --verbose --json --pretty-json --enabled --enforced --complaining --profiled | 0
+getsebool | a | *
+semanage | lnC --list --noheading --locallist | semanage
+ausearch | iIlnrw a: c: e: f: g: h: k: m: n: o: p: s: S: t: u: x: --start: --end: --message: --file: --key: --comm: --success: --pid: --uid: --loginuid: --interpret --raw --format: --input-logs --just-one | *
+aureport | acefhiklmnprstux --auth --avc --config --crypto --event --file --failed --host --interpret --key --login --mods --pid --response --syscall --success --summary --start: --end: --terminal --tty --user --executable --anomaly --input-logs | *
+auditctl | lsv | 0
+lastlog | ab: t: u: --before: --time: --user: --help --version | 0
+faillog | au: t: --all --user: --time: --help --version | 0
+sfdisk | lJd --list --json --dump --version --help | fdisk
+sar | ABbdFHhqrRSuvWwyz m: n: P: s: e: f: i: I: j: D C --human --pretty --dec: --iface: --dev: --fs: | *
+pidstat | dhHIlrRsStUuvVw C: G: p: T: t --human --dec: | *
+atop dstat | V --version | 0
+vmtouch | vfqm: | *
+bc | lisqw --mathlib --standard --quiet --warn --version --help | bc
+expr factor numfmt tsort | dz --field: --format: --from: --from-unit: --grouping --header? --invalid: --padding: --round: --suffix: --to: --to-unit: --delimiter: --zero-terminated --debug --exponents --help --version | *
+cal ncal look tput tty clear runlevel lsb_release getconf pathchk namei times | 13abcCdefhijJlmnopPrsSvwxyY A: B: v: t: --quiet --silent --long --modes --mountpoints --nosymlinks --owners --vertical --portability --all --id --description --release --codename --short --help --version | *
+base64 base32 basenc hexyl | dDi w: n: --decode --ignore-garbage --wrap: --base64 --base64url --base32 --base16 --z85 --help --version | *
+xmllint | --noout --format --xpath: --html --recover --valid --schema: --version --nonet --pretty: --encode: --c14n - | *
+jq gojq | acCeHhjnrRsSM f: L: --ascii-output --arg:: --argjson:: --slurpfile:: --rawfile:: --args --jsonargs --compact-output --color-output --exit-status --from-file: --indent: --join-output --monochrome-output --null-input --raw-input --raw-output --raw-output0 --seq --slurp --sort-keys --stream --tab --unbuffered --help --version | *
+yq | o: I: --output-format: --prettyPrint --no-doc --colors --no-colors --raw-output --exit-status --null-input --unwrapScalar? --indent: --input-format: --help --version | *
+man | acfkwWK7dul s: S: e: L: m: R: --all --where --whatis --apropos --encoding: --locale: --regex --wildcard --names-only --no-hyphenation --help --version | *
+bat batcat | nApSluvfh H: r: l: m: --plain --style: --language: --color: --paging: --line-range: --decorations: --number --show-all --wrap: --theme: --tabs: --highlight-line: --file-name: --list-languages --list-themes --version --help | *
+info | akO d: f: n: --all --apropos: --file: --node: --where --subnodes --version --help | *
+less more zless zmore | aAcdeEfFgGiIJKlLmMnNpqQrRsSuUVwWXh x: j: p: z: b: --no-pager --RAW-CONTROL-CHARS --quit-if-one-screen --no-init --chop-long-lines --version --help | *
+help tldr | dms | *
+exa eza lsd | 1aAbBdDFgGhHiIlLmnrRsStTuUxX@ I: L: s: t: --all --long --tree --git --header --icons? --color? --colour? --level: --sort: --reverse --recurse --oneline --group-directories-first --ignore-glob: --time-style: --time: --version --help | *
+ag ack | aAcCfFgGhHilLnQrRsStuUvwz N A: B: C: G: g: m: --ignore: --ignore-dir: --hidden --nocolor --nogroup --noheading --count --literal --column --files-with-matches --stats --version --help | *
+rg | aciFHIlLnNoPpqsSuUvVwxz0 N .  A: B: C: d: e: E: f: g: j: m: M: r: t: T: --after-context: --before-context: --context: --count --count-matches --files --files-with-matches --files-without-match --fixed-strings --glob: --iglob: --hidden --ignore-case --smart-case --case-sensitive --line-number --no-line-number --max-count: --max-depth: --max-filesize: --multiline --multiline-dotall --no-heading --heading --no-ignore --no-ignore-vcs --no-filename --with-filename --no-messages --only-matching --passthru --pcre2 --quiet --regexp: --file: --replace: --sort: --sortr: --stats --text --trim --type:: --type-list --type-add: --vimgrep --word-regexp --line-regexp --json --color: --colors: --column --no-config --null --invert-match --unrestricted --version --help | *
+fd fdfind | 0aHIiLlpsugFtq N d: e: E: t: S: c: j: --hidden --no-ignore --case-sensitive --ignore-case --glob --regex --fixed-strings --absolute-path --follow --full-path --max-depth: --min-depth: --exact-depth: --exclude: --type: --extension: --size: --changed-within: --changed-before: --owner: --color: --max-results: --base-directory: --print0 --quiet --version --help | *
+tree | aACdDfFghilnNpqQrsStuUvxX L: P: I: H: T: --dirsfirst --du --gitignore --noreport --prune --si --charset: --filelimit: --matchdirs --ignore-case --sort? --timefmt: --inodes --device --version --help | *
+tokei scc | fs: t: e: --files --sort: --type: --exclude: --hidden --no-ignore --version --help | *
+cloc | --exclude-dir: --include-lang: --exclude-lang: --by-file --by-file-by-lang --json --csv --md --quiet --version --help | *
+lz4cat | qv --quiet --help --version | <2
+xzcat bzcat zcat zcmp zdiff | cfqvkdT: --force --quiet --help --version | *
+zipinfo | 12hlmstvzMCT | *
+ldd | vudr --verbose --unused --data-relocs --function-relocs --help --version | ldd
+nm objdump readelf size | aAbBCdDeEfFgGhHilLnNopPrRsStTuvVwWxXZ j: M: --all --archive-headers --all-headers --file-headers --section-headers --private-headers --disassemble --disassemble-all --demangle? --dynamic --dynamic-syms --defined-only --extern-only --line-numbers --no-addresses --no-show-raw-insn --numeric-sort --size-sort --undefined-only --syms --reloc --dynamic-reloc --headers --sections --segments --program-headers --notes --version-info --wide --symbols --relocs --string-dump: --hex-dump: --section: --start-address: --stop-address: --format: --totals --unused --data-relocs --function-relocs --help --version | *
+pkg-config pkgconf | --cflags --libs --modversion --exists --list-all --version --variable: --print-variables --print-requires --atleast-version: --exact-version: --help --static --cflags-only-I --libs-only-l --libs-only-L | *
+pg_isready pg_lsclusters pg_config pg_controldata | hqD: d: h: p: t: U: --dbname: --host: --port: --quiet --timeout: --username: --no-header --json --bindir --version --includedir --libdir --pkglibdir --sharedir --sysconfdir --configure --help | *
+jps jstack | lmvqVe | *
+mailq | _ | 0
+tailscale | --json --peers? --self? --active | =status,ip,netcheck,version,ping
+supervisorctl | _ | =status,avail,pid,version,tail,maintail
+pm2 | --lines: --nostream --raw --err --out --json --version | =list,ls,l,status,logs,show,describe,info,pid
+apachectl apache2ctl httpd apache2 | tSMvVl? | apache
+haproxy | cvf: V v | haproxy
+php-fpm | tvim | 0
+postfix named-checkconf named-checkzone | pzjx | *
+doveconf | naS: | *
+certbot | --cert-name: d: --domains: --version | =certificates
+netplan | --all --debug --verbose --format: | =get,status,info
+terraform tofu | -json -no-color -compact-warnings | =version,show,state list,state show,output,graph,providers/1,workspace list,workspace show
+helm | An: aqo: d r m: --all-namespaces --all --namespace: --output: --kube-context: --revision: --short --max: --filter: --date --reverse --deployed --failed --pending --version: --versions --devel --client --help | =list,ls,status,history,search repo,search hub,show chart,show values,show readme,show all,get values,get manifest,get notes,get hooks,get all,get metadata,version,env,repo list,dependency list | n: --namespace: --kube-context:
+rclone | vPR --max-depth: --human-readable --json --exclude: --include: --files-only --dirs-only --recursive --fast-list --long --progress --version | =ls,lsd,lsl,lsf,size,about,version,listremotes,lsjson,tree,hashsum,md5sum,sha1sum | vP
+restic | r: ljvqc H: --repo: --json --latest: --host: --path: --tag: --long --quiet --verbose --no-lock --no-cache --compact --mode: --version --help | =snapshots,stats,ls,find,diff,version | r: --repo: --no-lock --no-cache q --json
+borg | v --json --short --last: --first: --prefix: --glob-archives: --format: --list --verbose --info --sort-by: --lock-wait: --version --help | =list,info,diff | v --info
+virsh | rq --all --inactive --name --title --domain: --readonly --details --table --uuid --state-running --state-shutoff --version | =list,dominfo,domstate,domblklist,domblkinfo,domblkstat,domiflist,domifaddr,domifstat,dommemstat,domstats,domjobinfo,dumpxml,nodeinfo,nodememstats,nodecpustats,net-list,net-info,net-dumpxml,net-dhcp-leases,pool-list,pool-info,pool-dumpxml,vol-list,vol-info,snapshot-list,snapshot-info,capabilities,version,vcpuinfo,vcpucount | rq --readonly
+qm pct pvesh pvesm pveversion ha-manager | v --full --verbose --output-format: --current --node: --storage: --content: --noborder --type: | =|list,status,config,get,ls,pending,listsnapshot
+lxc incus lxc-ls | c: f: --format: --all-projects --project: --columns: --resources --show-log --fancy --version | =|list,ls,info,config show,config get,network list,network show,storage list,storage show,storage info,image list,image info,profile list,profile show,project list,version,remote list,cluster list | --project:
+pip pip2 pip3 pipx | oulevfV i: --outdated --uptodate --local --user --format: --verbose --files-required --include-editable --exclude-editable --disable-pip-version-check --no-cache-dir --index-url: --pre --path: --all --version --help | =|list,show,freeze,check,index versions,debug,config list,config get,cache info,cache list | --disable-pip-version-check --no-cache-dir v
+gem | ladrv --local --remote --all --details --versions --version | =list,info,search,outdated,environment,env,contents,dependency,which,help
+ssh-add | lLE: | 0
+ssh-keygen | lvBFHE: f: F: | keygen
+ssh-keyscan | 46Hvc p: T: t: f: | *
+gpg gpg2 | kK --list-keys --list-public-keys --list-secret-keys --list-sigs --check-sigs --fingerprint --with-colons --with-fingerprint --with-subkey-fingerprint --keyid-format: --verify --no-tty --batch --show-keys --list-packets --version --help | gpg
+update-alternatives alternatives | --display: --list: --query: --get-selections --version --help | 0
+screen | ls -ls -list | 0
+tmux | ap: t: S: E: F: J e --version | =|ls,list-sessions,list-windows,list-panes,lsp,lsw,has-session,list-keys,show-options,info
+minikube | p: --profile: --output: | =status,version,profile list,addons list,ip
+nix nixos-version | --json --help --version | =|search,flake show,flake metadata,doctor,path-info,store ls,registry list
+ansible-doc | lFsjt: --list --list_files --snippet --json --type: --version | *
+ansible-inventory | --version | 0
+ansible-config | t: --type: --only-changed --version | =list,view,dump
+gh | aw: L: R: s: q: --limit: --repo: --state: --json: --jq: --branch: --workflow: --log --log-failed --comments --author: --assignee: --label: --search: --status: --name-only --patch --stat --required --head: --base: --version --help | =|pr list,pr view,pr diff,pr checks,pr status,issue list,issue view,issue status,run list,run view,workflow list,workflow view,repo view,repo list,release list,release view,auth status,status,search repos,search issues,search prs,search code,search commits,label list,cache list,ruleset list,gist list,gist view,version
+aws | --region: --profile: --output: --query: --no-cli-pager --no-paginate --max-items: --page-size: --starting-token: --recursive --human-readable --summarize --filters: --instance-ids: --log-group-name: --log-stream-name: --start-time: --end-time: --since: --follow --format: --name: --names: --stack-name: --cluster: --services: --tasks: --bucket: --prefix: --version | aws
+gcloud | --project: --format: --filter: --limit: --zone: --region: --sort-by: --uri --quiet --verbosity: --version --help | cloud
+az | gn: o: g: --resource-group: --name: --output: --query: --subscription: --version --help --show-details --only-show-errors | cloud
+doctl hcloud yc oci | o: c: --output: --format: --no-header --context: --region: --folder-id: --compartment-id: --all --selector: --version --help | cloud
+kill | l L --list? --table --help | killlist
+jobs | lpnrs | *
+dirs | lpv N | 0
+hash | tl | 0
+ulimit umask | acdefHilmnpqrstuvxSPRTb | ulimit
+shopt | psuoq | *
+set | set | *
+unset | fvn | names
+shift wait return exit break continue ] ]] [[ esac fi done | fnp: | *
+stty | aFg: --all --save --file: | stty
+shellcheck yamllint hadolint | xaCd: f: S: e: s: o: P: i: W: c: --shell: --severity: --format: --exclude: --include: --color? --external-sources --strict --no-warnings --list-files --enable: --source-path: --check-sourced --norc --wiki-link-count: --version --help --config-data: --ignore: --failure-threshold: --no-fail --no-color | *
+mysqladmin | h: P: u: S: --host: --port: --user: --socket: --protocol: --version | mysqladmin
+compose | aqftn: --all --quiet --filter: --format: --follow --since: --until: --tail: --timestamps --no-log-prefix --no-color --no-trunc --services --status: --orphans? --index: --protocol: --json | =ps,logs,ls,images,top,version,port,events,stats | --ansi: f: p: --file: --project-name: --profile:

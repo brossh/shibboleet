@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start · Shibboleet</title><meta name="description" content="Build Shibboleet from source and set up your first SSH profile, file transfer and optional AI assistant.">
+<meta property="og:title" content="Quick start · Shibboleet"><meta property="og:description" content="Build Shibboleet from source and set up your first SSH profile, file transfer and optional AI assistant.">
+<meta property="og:image" content="https://brossh.github.io/shibboleet/art/intro.webp">
+<link rel="icon" href="art/cup.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="art/cup.png" width="46" height="46" alt="">Shibboleet</a>
+<nav aria-label="Main"><a href="index.html" >Home</a><a href="guide.html" aria-current="page">Quick start</a><a href="story.html" >The story</a></nav><a class="git" href="https://github.com/brossh/shibboleet">GitHub ↗</a></div></header>
+<main id="main">
+<div class="stage"><div class="wrap mast"><div><div class="label">Field guide / Windows &amp; Linux</div><h1>First connection</h1></div><img src="art/raj-happy.webp" alt="Uncle Raj"></div></div>
+<div class="reading">
+<p class="lead">Start with a test server you control. You’ll need its host name, account and an independent way to check its SSH fingerprint. The desktop client works without an AI account.</p>
+<h2>01. Get the source</h2>
+<p>This repository distributes source code. The ZIP below contains the project files. Build the application before launching it.</p>
+<div class="actions"><a class="btn gold" href="https://github.com/brossh/shibboleet/archive/refs/heads/main.zip">Source ZIP ↓</a><a class="btn light" href="https://github.com/brossh/shibboleet#build-from-source">Build instructions ↗</a></div>
+<p>Alternatively, clone the repository. Open a shell in the project directory after downloading.</p>
+<pre>git clone https://github.com/brossh/shibboleet.git
+cd shibboleet</pre>
+<details open><summary>Windows 10 and 11 · x64</summary><p>Install Rust for MSVC, Visual Studio C++ Build Tools, CMake and LLVM. Follow the linked build instructions for vcpkg and LibVNCServer. The environment script looks in <code>%USERPROFILE%\brossh-deps</code> by default. In PowerShell, run</p>
+<pre>. .\packaging\windows\env.ps1
+cargo run --locked -p gui --bin shibboleet</pre>
+<p>To make a portable ZIP, use <code>packaging\windows\package.ps1</code>. Keep the DLLs beside the executable.</p></details>
+<details><summary>Linux · x86_64 and aarch64</summary><p>Install stable Rust and the native dependencies listed in the README, including the FreeRDP and LibVNCServer development files. For a local build, run</p>
+<pre>cargo run --locked --release -p gui --bin shibboleet</pre>
+<p>For a portable package, use the Docker builder in <code>packaging/linux/build-portable.sh</code>. Look in <code>dist/</code> for the result.</p></details>
+<h2>02. Create the local vault</h2>
+<p>Pick a long, unique master passphrase. Store a recovery copy somewhere you trust. Losing the passphrase means losing access to the saved credentials. There’s no account reset service.</p>
+<h2>03. Open one session</h2>
+<p>Create a profile with the host, port and username. Choose a key or password. Compare the fingerprint with the one from your server console before accepting the host key. Run <code>pwd</code> in the terminal and open the file browser. You should recognize the same home directory.</p>
+<h2>04. Try a small transfer</h2>
+<p>Copy a disposable text file to a test folder and download it again. When you need to move a directory between servers, open both profiles and use the server-to-server transfer. Check the destination and available space first.</p>
+<h2 id="assistant">05. Invite an assistant, optionally</h2>
+<p>Open the MCP panel and enable the local HTTP connection. Give the assistant its own limited access to the test profile. Keep unrelated servers on <strong>No access</strong>. Configure your client with the local endpoint and its token through a secure credential setting. Keep tokens out of chats, screenshots and Git.</p>
+<p>Ask which directory you’re in. Watch the terminal. Next ask for a change to the test file and review the proposed lines if prompted. Permission settings and the selected folder affect which operations run immediately. Pause agents when you finish, or revoke access.</p>
+<aside>Approval rules help with mistakes. A hostile agent still needs isolation. Terminal output may contain sensitive data, and an external AI provider may receive it.</aside>
+<p><a href="https://github.com/brossh/shibboleet#using-shibboleet-with-an-mcp-client">MCP setup and limitations ↗</a> · <a href="index.html#episodes">Watch the examples →</a></p>
+</div>
+</main>
+<footer><div class="wrap"><div><b>Shibboleet</b> · <a href="https://github.com/brossh/shibboleet/blob/main/LICENSE">AGPL-3.0-or-later</a></div>
+<a href="https://github.com/brossh">Meet the maker ↗</a><a href="https://github.com/brossh/shibboleet/issues">Report an issue ↗</a></div>
+<div class="wrap credit">Raj’s Tea footage and characters from the original series. Music in the clips: “Happy Beats / Business Moves vol. 9” by ende.app, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts shortened for the web.</div></footer>
+</body></html>

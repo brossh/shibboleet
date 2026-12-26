@@ -1,0 +1,34 @@
+#!/bin/sh
+
+
+
+
+
+set -u
+
+APPDIR="$(dirname "$(readlink -f "$0")")"
+DESK_ID=io.github.brossh.BroSSH
+
+
+name="${ARGV0:-$0}"
+case "${name##*/}" in
+  shibboleet-cli|brossh) tool=shibboleet-cli ;;
+  shibboleet-ctrl) tool=shibboleet-ctrl ;;
+  shibboleet-mcp) tool=shibboleet-mcp ;;
+  shibboleet) tool=shibboleet ;;
+  *) tool=shibboleet ;;
+esac
+
+
+unset ARGV0
+case "${1:-}" in
+  gui|shibboleet) tool=shibboleet; shift ;;
+  cli|brossh|shibboleet-cli) tool=shibboleet-cli; shift ;;
+  ctrl|shibboleet-ctrl) tool=shibboleet-ctrl; shift ;;
+  mcp|shibboleet-mcp) tool=shibboleet-mcp; shift ;;
+esac
+if [ "$tool" = shibboleet ]; then
+  BROSSH_SAMBA_MODULE_DIR="$APPDIR/usr/lib/brossh-samba"
+  export BROSSH_SAMBA_MODULE_DIR
+fi
+exec "$APPDIR/usr/bin/$tool" "$@"

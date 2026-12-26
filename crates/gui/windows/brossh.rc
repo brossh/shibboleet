@@ -1,0 +1,27 @@
+1 ICON "../../../assets/brossh.ico"
+1 24 "brossh.manifest"
+
+// What Explorer and the Task Manager show. The numbers come from build.rs.
+1 VERSIONINFO
+FILEVERSION VERSION_NUMBERS
+PRODUCTVERSION VERSION_NUMBERS
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "Shibboleet"
+      VALUE "ProductName", "Shibboleet"
+      VALUE "OriginalFilename", "shibboleet.exe"
+      VALUE "FileVersion", VERSION_TEXT
+      VALUE "ProductVersion", VERSION_TEXT
+      VALUE "LegalCopyright", "Copyright (C) 2026 Shibboleet contributors. AGPL-3.0-or-later"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

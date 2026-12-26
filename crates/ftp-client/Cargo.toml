@@ -1,0 +1,31 @@
+[package]
+name = "ftp-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.89"
+
+[features]
+# A small FTP server for tests that can be told to misbehave.
+testing = []
+
+[dependencies]
+bytes = "1"
+chrono.workspace = true
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+# The post-quantum key exchange (X25519 with ML-KEM-768) is offered first.
+rustls = { version = "0.23", default-features = false, features = ["prefer-post-quantum"] }
+rustls-platform-verifier = "0.7"
+sha2 = "0.10"
+socket2 = "0.6"
+thiserror.workspace = true
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "logging", "tls12"] }
+zeroize.workspace = true
+
+[dev-dependencies]
+async-trait = "0.1"
+libunftp = { version = "0.23.1", default-features = false, features = ["ring"] }
+tempfile = "3"
+tokio = { version = "1", features = ["fs", "rt-multi-thread"] }
+unftp-core = "0.1.0"

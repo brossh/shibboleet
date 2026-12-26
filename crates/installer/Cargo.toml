@@ -1,0 +1,25 @@
+[package]
+name = "installer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.95"
+
+[[bin]]
+name = "shibboleet-installer"
+path = "src/main.rs"
+
+[features]
+
+
+
+
+default = ["gui"]
+gui = ["dep:eframe", "dep:image", "dep:rfd"]
+
+[dependencies]
+platform = { package = "brossh-platform", path = "../platform" }
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"], optional = true }
+image = { version = "0.25", default-features = false, features = ["png"], optional = true }
+rfd = { version = "0.17.2", optional = true }
+libc = "0.2"
