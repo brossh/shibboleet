@@ -18,7 +18,11 @@
 
 **Connections** · SSH, Mosh, WinRM and Telnet for shells · RDP and VNC for desktops · SFTP, FTPS, WebDAV and SMB for files · Serial for hardware consoles.
 
-[![Shibboleet on Windows with three SSH panes showing running services, the web access log and an API health check](docs/art/terminal.png)](docs/art/terminal.png)
+[![Shibboleet stops an MCP agent’s proposed change to Saturday hours. The first edit is rejected, the corrected edit is approved and the agent verifies the file.](docs/art/agent-review.gif)](docs/art/agent-review.gif)
+
+**Watch a change go through review.** The shop closes at 18:00. The agent proposes 20:00. Shibboleet holds the edit until the operator rejects it, then shows the corrected diff before saving. The last command checks the file on the server.
+
+*Recorded in Shibboleet on a test server with scripted MCP requests and review clicks.* [Step-by-step guide](docs/book/08-ai-assistant.md) · [See the split terminal](docs/art/terminal.png)
 
 ## What can I do with Shibboleet?
 
