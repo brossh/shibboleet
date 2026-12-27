@@ -445,6 +445,10 @@ mod tests {
         let (found, others) = from_program(oxideterm_import::Source::Csv, &file, "").unwrap();
         assert_eq!((found.len(), others), (1, 1), "{found:?}");
         assert_eq!((found[0].address().as_str(), found[0].password(), found[0].source.label()), ("deploy@192.0.2.7:2222", Some("Tr0ub4dor"), "CSV"));
+        std::fs::write(&file, "name,host,port,user,tag\nMail,mail.example.com,22,admin,Office\nBuild,build.example.com,22,ci,\"Dev,Test\"\nPlain,plain.example.com,22,x,\n").unwrap();
+        let (found, _) = from_program(oxideterm_import::Source::Csv, &file, "").unwrap();
+        let tags: Vec<_> = found.iter().map(|server| server.profile(server.name.clone()).1.park.tag).collect();
+        assert_eq!(tags, [Some("Office".to_owned()), Some("Dev".to_owned()), None], "{found:?}");
         assert!(from_program(oxideterm_import::Source::Tabby, &dir.path().join("none.yaml"), "").is_err());
     }
 

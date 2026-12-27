@@ -73,6 +73,16 @@ impl Default for RunMany {
     }
 }
 
+/// What a server printed, line by line, with its errors last.
+fn answer(stdout: &[u8], stderr: &[u8]) -> String {
+    let (mut text, errors) = (crate::shell_cwd::plain_lines(stdout), crate::shell_cwd::plain_lines(stderr));
+    if !errors.trim().is_empty() {
+        if !text.is_empty() && !text.ends_with('\n') { text.push('\n'); }
+        text.push_str(&errors);
+    }
+    text
+}
+
 struct Group { names: Vec<String>, outcome: Outcome }
 
 /// Equal answers together; failures first, then the answers fewer servers gave.
@@ -158,12 +168,7 @@ impl BrosshApp {
                         Ok(_) if late.load(std::sync::atomic::Ordering::Acquire) => Outcome::Failed(tr!("no answer in {} s, stopped", limit.as_secs())),
                         Ok(_) if stop.is_cancelled() => Outcome::Failed("stopped".into()),
                         Ok((out, dropped)) => {
-                            let mut text = crate::shell_cwd::plain(&out.stdout);
-                            let errors = crate::shell_cwd::plain(&out.stderr);
-                            if !errors.trim().is_empty() {
-                                if !text.is_empty() && !text.ends_with('\n') { text.push('\n'); }
-                                text.push_str(&errors);
-                            }
+                            let mut text = answer(&out.stdout, &out.stderr);
                             if dropped > 0 { text.push_str(&tr!("\n[{} more left out]", crate::widgets::human_size(dropped as u64))); }
                             Outcome::Done { exit: out.exit_status, text }
                         }
@@ -356,6 +361,13 @@ mod tests {
             ("d".to_owned(), Outcome::Failed("no answer".into())),
         ]);
         assert_eq!(differences(&results), [("version=12".to_owned(), vec!["a".to_owned(), "c".into()]), ("version=11".to_owned(), vec!["b".into()])]);
+    }
+
+    #[test]
+    fn an_answer_keeps_its_lines() {
+        assert_eq!(answer(b"Filesystem\tUse%\n/dev/vda1\t8%", b"df: /mnt: denied\n"), "Filesystem\tUse%\n/dev/vda1\t8%\ndf: /mnt: denied\n");
+        let results = BTreeMap::from(["a", "b"].map(|name| (name.to_owned(), Outcome::Done { exit: Some(0), text: answer(format!("same\n{name}\n").as_bytes(), b"") })));
+        assert_eq!(differences(&results), [("a".to_owned(), vec!["a".to_owned()]), ("b".to_owned(), vec!["b".to_owned()])]);
     }
 
     #[test]

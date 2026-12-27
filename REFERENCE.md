@@ -11,7 +11,7 @@
 
 ## Install
 
-**[Download Shibboleet 1.0.0 for Windows x64 (ZIP)](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip)** · [SHA-256](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip.sha256) · [Release notes](https://github.com/brossh/shibboleet/releases/tag/v1.0.0)
+**[Download Shibboleet 1.0.1 for Windows x64 (ZIP)](https://github.com/brossh/shibboleet/releases/download/v1.0.1/shibboleet-1.0.1-windows-x86_64.zip)** · [SHA-256](https://github.com/brossh/shibboleet/releases/download/v1.0.1/shibboleet-1.0.1-windows-x86_64.zip.sha256) · [Release notes](https://github.com/brossh/shibboleet/releases/tag/v1.0.1)
 
 > **Platform status:** Linux (x86_64, aarch64) and Windows 10/11 (x86_64). macOS is on the roadmap.
 

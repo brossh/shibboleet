@@ -1371,7 +1371,7 @@ dependencies = [
 
 [[package]]
 name = "brossh-audit-log"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "brossh-platform",
  "serde",
@@ -1383,7 +1383,7 @@ dependencies = [
 
 [[package]]
 name = "brossh-platform"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "getrandom 0.3.4",
  "tempfile",
@@ -1393,7 +1393,7 @@ dependencies = [
 
 [[package]]
 name = "brossh-serial"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "tokio",
  "tokio-serial",
@@ -1698,7 +1698,7 @@ checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
 
 [[package]]
 name = "cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "brossh-audit-log",
@@ -1815,7 +1815,7 @@ checksum = "3d52eff69cd5e647efe296129160853a42795992097e8af39800e1060caeea9b"
 
 [[package]]
 name = "control"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "brossh-audit-log",
  "brossh-platform",
@@ -3088,7 +3088,7 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
 
 [[package]]
 name = "ftp-bridge"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "async-trait",
  "brossh-audit-log",
@@ -3103,7 +3103,7 @@ dependencies = [
 
 [[package]]
 name = "ftp-client"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "async-trait",
  "bytes",
@@ -3454,7 +3454,7 @@ dependencies = [
 
 [[package]]
 name = "gui"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "alacritty-frontend",
  "alacritty_terminal",
@@ -4048,7 +4048,7 @@ dependencies = [
 
 [[package]]
 name = "installer"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "brossh-platform",
  "eframe",
@@ -4280,7 +4280,7 @@ dependencies = [
 
 [[package]]
 name = "keyring"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "brossh-audit-log",
@@ -4474,7 +4474,7 @@ checksum = "4744e383959f0db86ede514b809b1c53251889093803c05267acc7d4e7030d70"
 
 [[package]]
 name = "local-autocomplete"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "brossh-audit-log",
  "chardetng",
@@ -4590,7 +4590,7 @@ checksum = "47e1ffaa40ddd1f3ed91f717a33c8c0ee23fff369e3aa8772b9605cc1d22f4c3"
 
 [[package]]
 name = "mcp"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -4825,7 +4825,7 @@ dependencies = [
 
 [[package]]
 name = "mosh"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "log",
  "mosh-rs",
@@ -6377,7 +6377,7 @@ dependencies = [
 
 [[package]]
 name = "proxy-bridge"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "brossh-audit-log",
  "bytes",
@@ -6591,7 +6591,7 @@ checksum = "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539"
 
 [[package]]
 name = "rdp-client"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "bindgen",
  "cc",
@@ -8021,7 +8021,7 @@ dependencies = [
 
 [[package]]
 name = "ssh-transport"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "brossh-audit-log",
@@ -8195,7 +8195,7 @@ dependencies = [
 
 [[package]]
 name = "telnet-client"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "cc",
  "tokio",
@@ -8890,7 +8890,7 @@ checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 
 [[package]]
 name = "vault-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "aes-gcm 0.10.3",
  "argon2 0.5.3",
@@ -8949,7 +8949,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vnc-client"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "bindgen",
  "cc",
@@ -9273,7 +9273,7 @@ dependencies = [
 
 [[package]]
 name = "webdav-drive"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "brossh-platform",
  "bytes",
@@ -9765,7 +9765,7 @@ dependencies = [
 
 [[package]]
 name = "winrm-client"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "async-trait",
  "ftp-client",

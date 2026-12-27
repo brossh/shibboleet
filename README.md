@@ -5,7 +5,7 @@
 <p align="center"><strong>Manage your servers and supervise AI agents from one desktop app</strong></p>
 
 <p align="center">
-  <a href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip"><strong>Download for Windows</strong></a> ·
+  <a href="https://github.com/brossh/shibboleet/releases/download/v1.0.1/shibboleet-1.0.1-windows-x86_64.zip"><strong>Download for Windows</strong></a> ·
   <a href="REFERENCE.md#build-from-source">Build for Linux</a> ·
   <a href="https://www.youtube.com/watch?v=b4FFUiFR2oI">Watch the demo</a> ·
   <a href="https://github.com/brossh/shibboleet/wiki"><strong>Documentation</strong></a> ·
@@ -72,7 +72,7 @@
 
 ## Quick start
 
-**Windows 10/11 x64** · [Download v1.0.0](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip) · [SHA-256](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip.sha256) · [Release notes](https://github.com/brossh/shibboleet/releases/tag/v1.0.0)
+**Windows 10/11 x64** · [Download v1.0.1](https://github.com/brossh/shibboleet/releases/download/v1.0.1/shibboleet-1.0.1-windows-x86_64.zip) · [SHA-256](https://github.com/brossh/shibboleet/releases/download/v1.0.1/shibboleet-1.0.1-windows-x86_64.zip.sha256) · [Release notes](https://github.com/brossh/shibboleet/releases/tag/v1.0.1)
 
 Extract the whole ZIP and run `shibboleet.exe` beside its DLLs. This build is unsigned.
 

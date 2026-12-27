@@ -3,28 +3,35 @@ use crate::i18n::tr;
 use super::*;
 
 impl BrosshApp {
+    /// Change how a saved profile stands in the list. The editor may show this profile: it
+    /// takes the change over and keeps what was typed there, so it can still be saved.
+    pub(super) fn change_park(&mut self, profile: &str, change: impl Fn(&mut vault_core::ProfileParkPreferences)) -> Result<(), String> {
+        let (before, mut preferences) = self.core.get_profile_preferences(profile)?;
+        change(&mut preferences.park);
+        self.core.save_profile_preferences(profile, before, &preferences)?;
+        let (after, _) = self.core.get_profile_preferences(profile)?;
+        for page in [&mut self.form, &mut self.baseline] {
+            let logins = page.logins.iter_mut().filter(|login| login.original.as_deref() == Some(profile));
+            for form in logins {
+                if form.preferences_revision == before { change(&mut form.preferences.park); form.preferences_revision = after; }
+            }
+            // A page that is older for another reason must still be refused.
+            if page.original.as_deref() == Some(profile) && page.preferences_revision == before {
+                change(&mut page.preferences.park);
+                page.preferences_revision = after;
+            }
+        }
+        self.reload_profiles();
+        Ok(())
+    }
+
     fn protected_toggle(&mut self, ui: &mut Ui, profile: &str) {
         let mut on = self.protected.contains(profile);
         let toggle = crate::automation::named(crate::widgets::menu_checkbox(ui, &mut on, tr("Protected server")), "profile.protected")
             .on_hover_text(tr("For servers where a mistake is costly: everything is marked in red, and a dangerous command waits until you confirm it."));
         if !toggle.changed() { return; }
-        let result = self.core.get_profile_preferences(profile).and_then(|(revision, mut preferences)| {
-            preferences.park.protected = on;
-            self.core.save_profile_preferences(profile, revision, &preferences)
-        });
-        match result {
-            Ok(_) => {
-                if self.form.original.as_deref() == Some(profile) {
-                    if let Ok((revision, _)) = self.core.get_profile_preferences(profile) {
-                        for form in [&mut self.form, &mut self.baseline] {
-                            form.preferences.park.protected = on;
-                            form.preferences_revision = revision;
-                        }
-                    }
-                }
-                self.reload_profiles();
-            }
-            Err(error) => self.log(LogLevel::Error, format!("Could not save the profile: {error}")),
+        if let Err(error) = self.change_park(profile, |park| park.protected = on) {
+            self.log(LogLevel::Error, format!("Could not save the profile: {error}"));
         }
         ui.close();
     }
@@ -791,19 +798,9 @@ impl BrosshApp {
                                 self.protected_toggle(ui, &row.profile_name);
                                 let mut toggle = startup;
                                 if crate::automation::named(crate::widgets::menu_checkbox(ui, &mut toggle, tr("Connect on startup")), "profile.connect_on_startup").changed() {
-                                    let result = self
-                                        .core
-                                        .get_profile_preferences(&row.profile_name)
-                                        .and_then(|(revision, mut preferences)| {
-                                            preferences.park.connect_on_startup = toggle;
-                                            self.core
-                                                .save_profile_preferences(&row.profile_name, revision, &preferences)
-                                                .map(|_| ())
-                                        });
-                                    match audit::observe(result, "gui", "park_list", file!(), line!()) {
-                                        Ok(()) => self.reload_profiles(),
-                                        Err(error) => self
-                                            .log(LogLevel::Error, format!("Could not save startup flag: {error}")),
+                                    let result = self.change_park(&row.profile_name, |park| park.connect_on_startup = toggle);
+                                    if let Err(error) = audit::observe(result, "gui", "park_list", file!(), line!()) {
+                                        self.log(LogLevel::Error, format!("Could not save startup flag: {error}"));
                                     }
                                     ui.close();
                                 }
@@ -825,13 +822,9 @@ impl BrosshApp {
                                 if row.unsaved {
                                     self.form.preferences.park.tag = (!tag.is_empty()).then_some(tag);
                                 } else {
-                                    let result = self.core.get_profile_preferences(&row.profile_name).and_then(|(revision, mut preferences)| {
-                                        preferences.park.tag = (!tag.is_empty()).then_some(tag);
-                                        self.core.save_profile_preferences(&row.profile_name, revision, &preferences).map(|_| ())
-                                    });
-                                    match audit::observe(result, "gui", "park_list", file!(), line!()) {
-                                        Ok(()) => self.reload_profiles(),
-                                        Err(error) => self.log(LogLevel::Error, format!("Could not save host tag: {error}")),
+                                    let result = self.change_park(&row.profile_name, |park| park.tag = (!tag.is_empty()).then(|| tag.clone()));
+                                    if let Err(error) = audit::observe(result, "gui", "park_list", file!(), line!()) {
+                                        self.log(LogLevel::Error, format!("Could not save host tag: {error}"));
                                     }
                                 }
                                 ui.close();

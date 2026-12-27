@@ -1826,6 +1826,34 @@
     }
 
     #[test]
+    fn a_tag_from_the_list_leaves_the_open_profile_ready_to_save() {
+        let (_dir, _rt, mut app) = app();
+        app.core.unlock(b"correct horse").expect("unlock");
+        app.form.name = "tagged".into();
+        app.form.host = "tagged.example.test".into();
+        app.form.user = "operator".into();
+        app.commit_form().unwrap();
+        app.load_profile("tagged");
+        app.form.preferences.notes = "typed before the tag".into();
+        app.change_park("tagged", |park| park.tag = Some("Office".into())).unwrap();
+        app.change_park("tagged", |park| park.connect_on_startup = true).unwrap();
+        assert!(app.form.differs_from(&app.baseline), "what was typed is still there to save");
+        app.commit_form().expect("the open profile can be saved");
+        let (revision, saved) = app.core.get_profile_preferences("tagged").unwrap();
+        assert_eq!((saved.park.tag.as_deref(), saved.park.connect_on_startup, saved.notes.as_str()), (Some("Office"), true, "typed before the tag"));
+
+        // A page that is older for another reason is still refused.
+        app.load_profile("tagged");
+        let mut other = saved.clone();
+        other.notes = "from elsewhere".into();
+        app.core.save_profile_preferences("tagged", revision, &other).unwrap();
+        app.form.preferences.options.ipv6 = true;
+        app.change_park("tagged", |park| park.tag = None).unwrap();
+        assert!(app.commit_form().is_err());
+        assert_eq!(app.core.get_profile_preferences("tagged").unwrap().1.notes, "from elsewhere");
+    }
+
+    #[test]
     fn profile_list_ignores_the_keyboard_and_connects_on_double_click() {
         use egui_kittest::kittest::Queryable;
 

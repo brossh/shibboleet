@@ -325,13 +325,22 @@ pub fn parse_osc(payload: &[u8]) -> Option<Heard> {
 
 
 pub fn plain(bytes: &[u8]) -> String {
+    without_escapes(bytes, |b| b >= 0x20 && b != 0x7f)
+}
+
+/// The same for the output of a command: its lines and tabs stay.
+pub fn plain_lines(bytes: &[u8]) -> String {
+    without_escapes(bytes, |b| b >= 0x20 && b != 0x7f || matches!(b, b'\n' | b'\r' | b'\t')).replace("\r\n", "\n").replace('\r', "\n")
+}
+
+fn without_escapes(bytes: &[u8], keep: fn(u8) -> bool) -> String {
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
     while i < bytes.len() {
         let b = bytes[i];
         i += 1;
         if b != 0x1b {
-            if b >= 0x20 && b != 0x7f {
+            if keep(b) {
                 out.push(b);
             }
             continue;
@@ -1732,6 +1741,7 @@ mod tests {
             "u@h:~$ xy"
         );
         assert_eq!(squeeze(" a b\tc "), "abc");
+        assert_eq!(plain_lines(b"\x1b[31mone\x1b[0m\r\ntwo\t2\n\nfour\x07\n"), "one\ntwo\t2\n\nfour\n");
     }
 
     #[test]

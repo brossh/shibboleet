@@ -55,7 +55,15 @@ pub(super) fn parse_path(path: &Path) -> Drafts {
         drafts.extend(
             Site {
                 name: get(&["name", "title", "label"]),
-                group: get(&["group", "folder"]),
+                // A server has one tag here, so the first of several counts.
+                group: match get(&["group", "folder"]) {
+                    "" => get(&["tag", "tags"])
+                        .split([',', ';'])
+                        .next()
+                        .unwrap_or("")
+                        .trim(),
+                    group => group,
+                },
                 host: get(&["host", "hostname", "address", "ip"]),
                 port: get(&["port"]),
                 user: get(&["username", "user"]),
