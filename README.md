@@ -1,17 +1,90 @@
-# Shibboleet
+<p align="center"><img src="docs/art/cup.png" width="64" alt=""></p>
 
-**An SSH client for Windows and Linux.** Open a shell, move files over SFTP and keep an eye on several servers in one window. If you use an AI assistant, you can review its proposed edits here too.
+<h1 align="center">Shibboleet</h1>
 
-[**Download for Windows x64**](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip) · [Build for Linux](REFERENCE.md#build-from-source) · [First connection in pictures](docs/handbook/README.md) · [Release notes](https://github.com/brossh/shibboleet/releases/tag/v1.0.0)
+<p align="center"><strong>SSH, file transfers and remote desktops for Windows and Linux</strong></p>
 
-[![Shibboleet on Windows. The left pane lists running services. On the right, a request log sits above a health check.](docs/art/terminal.png)](docs/art/terminal.png)
+<p align="center">
+  <a href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip"><strong>Download for Windows</strong></a> ·
+  <a href="REFERENCE.md#build-from-source">Build for Linux</a> ·
+  <a href="https://www.youtube.com/watch?v=b4FFUiFR2oI">Watch the demo</a> ·
+  <a href="docs/book/README.md"><strong>Read the book</strong></a> ·
+  <a href="https://brossh.github.io/shibboleet/">Website</a>
+</p>
 
-## Check a service without losing sight of its logs
+Open a shell over **SSH** or **Mosh**, run PowerShell over **WinRM**, and switch to **RDP** or **VNC** when you need the screen. Move files between **SFTP**, **FTPS**, **WebDAV** and **SMB** servers. **Telnet** and **serial** consoles cover older equipment.
 
-The web server is running. Is it answering requests? In the example above, the bottom right pane asks the app how it’s doing. The top right pane shows recent requests, their status codes and how long each took.
+Shibboleet keeps connections and credentials in a local encrypted vault. Connect an AI assistant over **MCP** to watch its commands in your terminal, review proposed edits line by line and pause it mid-task.
+
+[![Shibboleet on Windows with three SSH panes showing running services, the web access log and an API health check](docs/art/terminal.png)](docs/art/terminal.png)
+
+## What can I do with Shibboleet?
+
+| Task | How it works |
+| --- | --- |
+| [Troubleshoot a live service](docs/book/03-terminal.md) | Follow logs beside a shell, search every terminal and group repeated lines. Reconnect in the same pane with earlier output still visible. |
+| [Move a website](docs/book/06-between-servers.md) | Put two servers side by side and drag folders across. Preview a mirror, queue transfers or edit a remote file in your usual editor. Recover earlier saves during the session. |
+| [Reach an internal dashboard](docs/book/12-profile-settings.md#tunnels) | Forward a private port over SSH. Open it in your browser or save the tunnel to start at login. |
+| [Manage a group of machines](docs/book/16-tools.md) | Check disk use, memory, failed services and listening ports. Run one command across connected hosts and see which answers differ. |
+| [Protect a production server](docs/book/10-safeguards.md) | Mark important profiles, review risky shell commands and set a timed rollback before changing SSH or firewall settings on Linux. |
+| [Work with an AI agent](docs/book/08-ai-assistant.md) | Give each assistant an expiring token, limit it to selected servers and inspect its activity. Reject a change with feedback or pause all agents. |
 
 <details>
-<summary><strong>Set up these three panes</strong></summary>
+<summary><strong>All connection types, authentication and automation options</strong></summary>
+
+### Terminals and desktops
+
+- **SSH** supports passwords, public keys, OpenSSH certificates, SSH agents and keyboard-interactive prompts. Manage host keys, generate client keys and use TOTP or HOTP codes.
+- **Mosh** keeps an interactive session usable over changing networks when the server has Mosh installed.
+- **WinRM** opens remote PowerShell with command history and completion. **Telnet** supports legacy devices on trusted networks. **Serial** connects to equipment through a local port.
+- **RDP** and **VNC** put a remote screen beside your terminal. Route a desktop through SSH and save multiple desktops behind one gateway. [Desktop guide](docs/book/15-desktops.md)
+
+### Files and networking
+
+- **SFTP** runs over SSH. **FTPS** connects to TLS-enabled FTP servers. **WebDAV** opens services such as Nextcloud. **SMB** browses Windows shares. **S3** requires a build with the `s3` feature.
+- Mount remote folders as Windows drives or use SSHFS/FUSE on Linux. A local **FTP bridge** lets FTP-only software reach SFTP files.
+- Save local, reverse and dynamic SOCKS tunnels. Connect through jump hosts, **SOCKS4**, **SOCKS5** or **HTTP CONNECT** proxies.
+- Check devices and shares on your own network, wake a machine with Wake-on-LAN or unlock a prepared Linux system through early-boot SSH.
+
+### Profiles and automation
+
+- [Profiles](docs/book/11-profiles.md) group services and accounts by machine. Import existing connections, tag servers, share encrypted profiles and restore workspaces.
+- [AutoIt on Windows](docs/book/13-autoit.md) operates controls by name. [Five example scripts](docs/book/14-recipes.md) cover disk reports, publishing, profile imports, log alerts and backup downloads.
+- The built-in [MCP server](REFERENCE.md#using-shibboleet-with-an-mcp-client) accepts HTTP clients. The [technical reference](REFERENCE.md#features) also covers command-line controls, the local control API, transfer options and platform limitations.
+
+</details>
+
+## Watch Shibboleet in action
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=b4FFUiFR2oI"><img src="https://i.ytimg.com/vi/b4FFUiFR2oI/hqdefault.jpg" width="480" alt="Play What is Shibboleet? on YouTube"></a><br>
+  <a href="https://www.youtube.com/watch?v=b4FFUiFR2oI"><strong>▶ What is Shibboleet? · Watch on YouTube</strong></a>
+</p>
+
+## Quick start
+
+**Windows 10/11 x64** · [Download v1.0.0](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip) · [SHA-256](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip.sha256) · [Release notes](https://github.com/brossh/shibboleet/releases/tag/v1.0.0)
+
+Extract the whole ZIP and run `shibboleet.exe` beside its DLLs. This build is unsigned.
+
+<a id="build-from-source"></a>
+
+**Linux x86_64 and aarch64** · [Build from source](REFERENCE.md#build-from-source) with the listed native dependencies.
+
+1. Create a master password for your local vault. Keep a safe copy. There’s no reset.
+2. Click **New**, enter the server address and username, choose a sign-in method and click **Save and connect**.
+3. Verify the host key fingerprint with your provider. Once connected, choose **Open terminal** or **Open files**.
+
+[Follow the first connection in pictures →](docs/handbook/README.md)
+
+## Three things to try
+
+<details>
+<summary><strong>Keep a live log beside a health check</strong></summary>
+
+The web server is running. Is it answering requests? In the [terminal screenshot](docs/art/terminal.png), the bottom right pane asks the app how it’s doing. The top right pane shows recent requests, their status codes and how long each took.
+
+
 
 <img src="docs/handbook/split.png" width="360" alt="Terminal menu with the three dots, Split right and Split down marked in order">
 
@@ -23,7 +96,8 @@ The screenshot uses demo data. Your log path and health endpoint will depend on 
 
 </details>
 
-## Send a file to the server
+<details>
+<summary><strong>Upload a price list over SFTP</strong></summary>
 
 Choose **Open files** in the same profile. Here the salon needs a new price list.
 
@@ -35,7 +109,10 @@ Choose **Open files** in the same profile. Here the salon needs a new price list
 
 [Edit a remote file, recover a previous save or copy between servers →](docs/handbook/README.md#work-with-files)
 
-## Check an AI assistant’s edit
+</details>
+
+<details>
+<summary><strong>Review an AI edit that removes two lines to retire one discount</strong></summary>
 
 The tea shop wants to retire one discount code. Why is the assistant deleting **two** lines?
 
@@ -46,24 +123,18 @@ The tea shop wants to retire one discount code. Why is the assistant deleting **
 3. If the change is wrong, type a reason and click **Reject**.
 4. If it’s right, click **Allow**. **Decide later** leaves it pending.
 
-AI access is optional. Which actions need approval depends on the permissions you grant. [Try a review in your browser](https://brossh.github.io/shibboleet/#assistant) or [read how permissions work](docs/handbook/README.md#before-you-connect-an-assistant).
+[Try the approval demo in your browser](https://brossh.github.io/shibboleet/#assistant)
 
-## Install
-
-On Windows 10 or 11 x64, extract the **whole ZIP** and run `shibboleet.exe` beside its DLLs. The v1.0.0 build is unsigned. [Download the SHA-256 checksum](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip.sha256)
-
-<a id="build-from-source"></a>
-
-**Build from source**
-
-[Linux and Windows build instructions](REFERENCE.md#build-from-source) · [Dependencies and licenses](REFERENCE.md#third-party-code--licensing)
+</details>
 
 <a id="using-shibboleet-with-an-mcp-client"></a>
 
-**Using Shibboleet with an MCP client**
+**Before connecting an agent**, check [what can run without approval](docs/book/09-permissions.md). Some reads and permitted writes can run immediately. Approval rules help catch mistakes but cannot isolate a hostile agent. [MCP setup](REFERENCE.md#using-shibboleet-with-an-mcp-client) · [Known limitations](REFERENCE.md#current-limitations)
 
-[Connect an assistant](REFERENCE.md#using-shibboleet-with-an-mcp-client) · [Permissions](REFERENCE.md#how-the-ai-agent-safety-model-works) · [Known limitations](REFERENCE.md#current-limitations)
+## Documentation
 
----
+- [**The Shibboleet Book**](docs/book/README.md) — the full English manual with all 90 original illustrations, translated captions and code examples. Start with [your first session](docs/book/02-connect.md) or jump to [troubleshooting](docs/book/18-troubleshooting.md).
+- [Technical reference](REFERENCE.md) — the full feature list, build instructions, agent permissions and roadmap.
+- [Automation library](automation/autoit/README.md) · [Control names](docs/AUTOMATION-NAMES.md) · [Function reference](automation/autoit/FUNCTIONS.md)
 
-[Illustrated guide](docs/handbook/README.md) · [Full reference](REFERENCE.md) · [Report an issue](https://github.com/brossh/shibboleet/issues) · [AGPL-3.0-or-later](LICENSE)
+[Report an issue](https://github.com/brossh/shibboleet/issues) · [Contributing](REFERENCE.md#contributing--support) · [AGPL-3.0-or-later](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
