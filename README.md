@@ -2,7 +2,7 @@
 
 <h1 align="center">Shibboleet</h1>
 
-<p align="center"><strong>SSH, file transfers and remote desktops for Windows and Linux</strong></p>
+<p align="center"><strong>Manage your servers and supervise AI agents from one desktop app</strong></p>
 
 <p align="center">
   <a href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip"><strong>Download for Windows</strong></a> ·
@@ -12,9 +12,11 @@
   <a href="https://brossh.github.io/shibboleet/">Website</a>
 </p>
 
-Open a shell over **SSH** or **Mosh**, run PowerShell over **WinRM**, and switch to **RDP** or **VNC** when you need the screen. Move files between **SFTP**, **FTPS**, **WebDAV** and **SMB** servers. **Telnet** and **serial** consoles cover older equipment.
+**Shibboleet is an open-source server management console for Windows and Linux.** Check which machines are running out of disk space, compare command output across servers, move a website between hosts or open a remote desktop. Keep the connections for each machine in one profile and its credentials in a local encrypted vault.
 
-Shibboleet keeps connections and credentials in a local encrypted vault. Connect an AI assistant over **MCP** to watch its commands in your terminal, review proposed edits line by line and pause it mid-task.
+**Delegate a task to an AI agent over MCP.** Give it read-only access to staging, require approval for changes in production and keep other servers hidden. Watch commands as they run, review file edits line by line and pause agents at any time.
+
+**Connections** · SSH, Mosh, WinRM and Telnet for shells · RDP and VNC for desktops · SFTP, FTPS, WebDAV and SMB for files · Serial for hardware consoles.
 
 [![Shibboleet on Windows with three SSH panes showing running services, the web access log and an API health check](docs/art/terminal.png)](docs/art/terminal.png)
 

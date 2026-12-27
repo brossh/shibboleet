@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shibboleet — SSH client for Windows and Linux</title><meta name="description" content="An open-source SSH client with split terminals, SFTP, SSH tunnels, an encrypted local vault and optional AI assistance via MCP.">
-<meta property="og:title" content="Shibboleet — SSH client for Windows and Linux"><meta property="og:description" content="An open-source SSH client with split terminals, SFTP, SSH tunnels, an encrypted local vault and optional AI assistance via MCP.">
+<title>Shibboleet — Server management and AI agent supervision</title><meta name="description" content="Manage servers from Windows or Linux. Monitor system health, run commands across hosts, transfer files, open remote desktops and control what AI agents can do.">
+<meta property="og:title" content="Shibboleet — Server management and AI agent supervision"><meta property="og:description" content="Manage servers from Windows or Linux. Monitor system health, run commands across hosts, transfer files, open remote desktops and control what AI agents can do.">
 <meta property="og:image" content="https://brossh.github.io/shibboleet/art/terminal.png">
 <link rel="icon" href="art/cup.png"><link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
 </head><body>
@@ -13,11 +13,11 @@
 
 <section class="hero"><div class="wrap hero-grid">
 <div class="intro">
-<div class="label"><span></span> Open source &nbsp; / &nbsp; v1.0.0</div>
-<h1>SSH client for<br>Windows <span>and</span> Linux</h1>
-<p>Shibboleet lets you manage servers from one desktop app. Run commands in split terminals, transfer files over SFTP and open SSH tunnels.</p>
+<div class="label"><span></span> Windows &amp; Linux &nbsp; / &nbsp; Open source</div>
+<h1>Manage servers.<br><span>Supervise AI&nbsp;agents.</span></h1>
+<p>Shibboleet brings server monitoring, remote desktops, terminals and file transfers into one app. Run a command across multiple machines or give an AI agent a task and review its changes.</p>
 <div class="actions"><a class="btn primary" href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download for Windows</a><a class="btn light" href="guide.html#source">Build for Linux</a></div>
-<div class="meta">Windows 10/11 x64 · Portable ZIP · 42.5 MiB<br><a href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip.sha256">SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/brossh/shibboleet/releases/tag/v1.0.0">Release notes</a></div>
+<div class="meta">v1.0.0 · Windows 10/11 x64 · Portable ZIP · 42.5 MiB<br><a href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip.sha256">SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/brossh/shibboleet/releases/tag/v1.0.0">Release notes</a></div>
 </div>
 <figure class="screens">
 <div class="switch" aria-label="Choose a screenshot" role="group"><button data-src="art/terminal.png" data-alt="Three SSH terminal panes showing services, an access log and a health check" aria-pressed="true">SSH terminal</button><button data-src="art/files.png" data-alt="Local and remote folders side by side in Shibboleet" aria-pressed="false">SFTP files</button><button data-src="art/decision.png" data-alt="An agent proposes a file change for review in Shibboleet" aria-pressed="false">AI approval</button></div>
@@ -25,13 +25,13 @@
 <figcaption>Shibboleet on Windows · Demo data <a id="zoom" href="art/terminal.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
 </figure>
 </div></section>
-<section class="block wrap" id="features"><div class="label">Server management</div><h2>From the shell to the file browser</h2>
+<section class="block wrap" id="features"><div class="label">Server management</div><h2>One place to manage your machines</h2>
 <div class="features">
-<section><code>01 / SSH</code><h3>Work across sessions</h3><p>Split a terminal to monitor logs while you run commands. Move a session to a separate window or search across open terminals.</p></section>
-<section><code>02 / SFTP</code><h3>Move and edit files</h3><p>Compare directories, restore earlier versions of edited files and copy between remote servers. Read the end of a large log without downloading the whole file.</p></section>
-<section><code>03 / Tunnels</code><h3>Reach private services</h3><p>Forward a local port over SSH to open an internal dashboard without exposing it to the public internet.</p></section>
+<section><code>01 / Monitoring</code><h3>Spot the odd one out</h3><p>Check disk space, memory, failed services and listening ports. Run one command across connected servers. Matching answers appear together so you can see which machine needs attention.</p></section>
+<section><code>02 / Files</code><h3>Move a site between hosts</h3><p>Open two remote folders side by side over SFTP, FTPS, WebDAV or SMB. Compare directories, copy files and recover earlier saves while the session is open.</p></section>
+<section><code>03 / Remote access</code><h3>Work from a shell or desktop</h3><p>Use SSH, Mosh or WinRM for commands and RDP or VNC for a desktop. Reach private dashboards through SSH tunnels. Connect to older hardware over Telnet or a serial cable.</p></section>
 </div>
-<div class="profile"><h3>Keep connections on your machine</h3><p>Import profiles from PuTTY, WinSCP, MobaXterm or CSV. Store credentials in a local encrypted vault. A single profile can include SSH, RDP, VNC and SMB access. No Shibboleet account required.</p><a href="guide.html#vault">Set up a profile →</a></div>
+<div class="profile"><h3>Keep connections on your machine</h3><p>Import profiles from PuTTY, WinSCP, MobaXterm or CSV. Store credentials in a local encrypted vault. A single profile can include SSH, RDP, VNC and SMB access. No Shibboleet account required.</p><a href="guide.html#vault">Set up a profile →</a> &nbsp; <a href="https://github.com/brossh/shibboleet/blob/main/docs/book/README.md">Read the full manual →</a></div>
 </section>
 <section class="ink" id="assistant"><div class="wrap split block">
 <div><div class="label">Optional · Model Context Protocol</div><h2>Review an AI agent’s proposed changes</h2>
