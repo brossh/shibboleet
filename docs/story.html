@@ -1,17 +1,16 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Shibboleet grew a tea shop · Development story</title><meta name="description" content="A developer’s account of building a Rust SSH client, putting an agent in the terminal and filming a fictional tea shop on real software.">
-<meta property="og:title" content="How Shibboleet grew a tea shop · Development story"><meta property="og:description" content="A developer’s account of building a Rust SSH client, putting an agent in the terminal and filming a fictional tea shop on real software.">
-<meta property="og:image" content="https://brossh.github.io/shibboleet/art/intro.webp">
-<link rel="icon" href="art/cup.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<title>Development history · Shibboleet</title><meta name="description" content="How the desktop SSH client evolved and how its creator records software demonstrations.">
+<meta property="og:title" content="Development history · Shibboleet"><meta property="og:description" content="How the desktop SSH client evolved and how its creator records software demonstrations.">
+<meta property="og:image" content="https://brossh.github.io/shibboleet/art/terminal.png">
+<link rel="icon" href="art/cup.png"><link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="brand" href="index.html"><img src="art/cup.png" width="46" height="46" alt="">Shibboleet</a>
-<nav aria-label="Main"><a href="index.html" >Home</a><a href="guide.html" >Quick start</a><a href="story.html" aria-current="page">The story</a></nav><a class="git" href="https://github.com/brossh/shibboleet">GitHub ↗</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="art/cup.png" width="38" height="38" alt="">Shibboleet</a>
+<nav aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#assistant">AI & MCP</a><a href="guide.html">Quick start</a></nav><a class="git" href="https://github.com/brossh/shibboleet">GitHub ↗</a></div></header>
 <main id="main">
-<div class="stage"><div class="wrap mast"><div><div class="label">An independent developer’s notebook</div><h1>Building Shibboleet</h1></div><img src="art/priya-happy.webp" alt="Aunt Priya"></div></div>
-<div class="reading"><p class="lead">In one episode, a shop owner finds out that his nephew has been checking five servers every morning at seven. The nephew is asleep. The report arrives anyway.</p>
+<div class="reading"><div class="label">Development history</div><h1>Building Shibboleet</h1><p class="lead">In one episode, a shop owner finds out that his nephew has been checking five servers every morning at seven. The nephew is asleep. The report arrives anyway.</p>
 <p>That joke gets to the question behind my desktop app. Which parts of the morning routine can software handle, and which eight seconds should still belong to you?</p>
 <h2>Before the shop opened</h2>
 <p>I started with a program called BroSSH. A single connection might begin in a shell, turn into a file transfer, and end with a private admin page viewed through a tunnel. Each step needs the same answer to a surprisingly easy question to get wrong. Which machine am I on?</p>
@@ -32,9 +31,18 @@
 <h2>What I want to hear from users</h2>
 <p>I’m the person behind the code, the illustrated manual and these films. The details I care about most are often small. Did you know which terminal would receive the next command? Could you tell which line was about to change? Did you understand what would happen if you declined?</p>
 <p>If something felt unclear, tell me where you hesitated. Include your operating system, the action you took and what you expected to see. Replace hostnames, credentials and customer data with fictional examples.</p>
-<div class="actions"><a class="btn gold" href="https://github.com/brossh/shibboleet/issues/new">Send feedback ↗</a><a class="btn light" href="guide.html">Try Shibboleet →</a></div></div>
+<div class="actions"><a class="btn primary" href="https://github.com/brossh/shibboleet/issues/new">Send feedback ↗</a><a class="btn light" href="guide.html">Try Shibboleet →</a></div></div>
+<section class="wrap block" id="episodes"><div class="label">Raj’s Tea  /  The series</div>
+<h2>One tea shop. Three server mishaps.</h2>
+<p class="lead">Raj runs the shop. His nephew Rohan runs the servers. The family is fictional. The software is real.</p>
+<div class="cards">
+<article><video aria-label="The Nephew excerpt" src="art/nephew.mp4" poster="art/nephew.webp" controls preload="none" playsinline></video><div><span class="label">Ep. 01 / Protected servers</span><h3>The Nephew</h3><p>Rohan wants to close every port. Watch the warning he gets before he locks himself out.</p></div></article>
+<article><video aria-label="The Migration excerpt" src="art/migration.mp4" poster="art/migration.webp" controls preload="none" playsinline></video><div><span class="label">Ep. 02 / File history</span><h3>The Migration</h3><p>Rohan “cleaned” the homepage. Raj looks for a version that still has the code in it.</p></div></article>
+<article><video aria-label="The Nail Salon excerpt" src="art/salon.mp4" poster="art/salon.webp" controls preload="none" playsinline></video><div><span class="label">Ep. 08 / SSH tunnels</span><h3>The Nail Salon</h3><p>The family opens a salon. Rohan keeps the booking page private with an SSH tunnel.</p></div></article>
+</div><small>Recorded on demo servers with waiting time cut. The salon reception desktop is illustrated. Read the dialogue on screen with sound on or off.</small>
+</section>
 </main>
-<footer><div class="wrap"><div><b>Shibboleet</b> · <a href="https://github.com/brossh/shibboleet/blob/main/LICENSE">AGPL-3.0-or-later</a></div>
-<a href="https://github.com/brossh">Meet the maker ↗</a><a href="https://github.com/brossh/shibboleet/issues">Report an issue ↗</a></div>
+<footer><div class="wrap"><b>Shibboleet</b><a href="https://github.com/brossh/shibboleet/blob/main/LICENSE">AGPL-3.0-or-later</a>
+<a href="story.html">Project history</a><a href="https://github.com/brossh/shibboleet/issues">Report an issue ↗</a><a href="https://github.com/brossh/shibboleet/releases">Releases ↗</a></div>
 <div class="wrap credit">Raj’s Tea footage and characters from the original series. Music in the clips: “Happy Beats / Business Moves vol. 9” by ende.app, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts shortened for the web.</div></footer>
 </body></html>

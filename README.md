@@ -1,20 +1,12 @@
-<div align="center">
-
 # Shibboleet
 
-**[Download for Windows x64 · v1.0.0 (portable ZIP)](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip)**
+**Open-source SSH client for Windows and Linux.** Manage servers with split terminals, SFTP, port forwarding and an encrypted local vault. Connect AI assistants through MCP when you need them.
 
-<img src="docs/art/intro.webp" alt="Shibboleet and the family from Raj’s Tea" width="680">
+[**Download for Windows x64**](https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip) · [Linux build instructions](#build-from-source) · [Quick start](https://brossh.github.io/shibboleet/guide.html) · [Release notes](https://github.com/brossh/shibboleet/releases/tag/v1.0.0)
 
-**The SSH workbench you can trust with both yourself and your AI agent.**
+[![Shibboleet on Windows with three SSH panes showing service status, logs and a health check](docs/art/terminal.png)](docs/art/terminal.png)
 
-[**Try the interactive demo**](https://brossh.github.io/shibboleet/) · [**Development story**](https://brossh.github.io/shibboleet/story.html) · [**Quick start**](https://brossh.github.io/shibboleet/guide.html)
-
-</div>
-
-`Shibboleet` is a Rust desktop SSH client that puts your daily server tools in one local window: terminal, SFTP, tunnels, an encrypted vault, and multi-protocol access (RDP, VNC, WinRM, Telnet, Serial, Mosh, SMB). It also gives AI agents safe access through **MCP**. Commands that only look, or write only to temporary folders and to folders you opened, run live in the same terminal you are watching. Unknown programs and scripts, other changes and dangerous commands wait for you, with a decoded preview of **what will actually run** or the exact difference in the file.
-
-> **Local profiles** · **Windows and Linux** · **Optional MCP integration** · **AGPL-3.0-or-later**
+*Windows desktop with sample session data.* [SFTP browser](docs/art/files.png) · [Review an agent edit](docs/art/decision.png) · [Interactive approval example](https://brossh.github.io/shibboleet/#assistant)
 
 - [Why Shibboleet exists](#why-shibboleet-exists)
 - [How the AI-agent safety model works](#how-the-ai-agent-safety-model-works)

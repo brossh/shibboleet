@@ -1,16 +1,11 @@
-const intro = document.querySelector('#intro')
-if (intro) {
-  const film = intro.querySelector('video')
-  document.querySelector('#watch').addEventListener('click', event => {
-    event.preventDefault()
-    intro.showModal()
-    film.play().catch(() => {})
-  })
-  intro.addEventListener('close', () => film.pause())
-  document.querySelectorAll('video').forEach(player => player.addEventListener('play', () => {
-    document.querySelectorAll('video').forEach(other => {
-      if (other !== player) other.pause()
-    })
+const shot = document.querySelector('#shot')
+if (shot) {
+  const tabs = document.querySelectorAll('.switch button')
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(item => item.setAttribute('aria-pressed', String(item === tab)))
+    shot.src = tab.dataset.src
+    shot.alt = tab.dataset.alt
+    document.querySelector('#full').href = document.querySelector('#zoom').href = tab.dataset.src
   }))
   const yes = document.querySelector('#yes')
   const no = document.querySelector('#no')
@@ -31,4 +26,10 @@ if (intro) {
     reset.hidden = true
     yes.focus({preventScroll:true})
   }
+  if (location.hash === '#episodes') location.replace('story.html#episodes')
 }
+document.querySelectorAll('video').forEach(player => player.addEventListener('play', () => {
+  document.querySelectorAll('video').forEach(other => {
+    if (other !== player) other.pause()
+  })
+}))

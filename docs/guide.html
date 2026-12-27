@@ -1,26 +1,25 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quick start · Shibboleet</title><meta name="description" content="Download Shibboleet for Windows or build from source. Set up your first SSH connection.">
-<meta property="og:title" content="Quick start · Shibboleet"><meta property="og:description" content="Download Shibboleet for Windows or build from source. Set up your first SSH connection.">
-<meta property="og:image" content="https://brossh.github.io/shibboleet/art/intro.webp">
-<link rel="icon" href="art/cup.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<title>Quick start · Shibboleet</title><meta name="description" content="Download Shibboleet for Windows or build on Linux. Create a local vault and connect to an SSH server.">
+<meta property="og:title" content="Quick start · Shibboleet"><meta property="og:description" content="Download Shibboleet for Windows or build on Linux. Create a local vault and connect to an SSH server.">
+<meta property="og:image" content="https://brossh.github.io/shibboleet/art/terminal.png">
+<link rel="icon" href="art/cup.png"><link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="brand" href="index.html"><img src="art/cup.png" width="46" height="46" alt="">Shibboleet</a>
-<nav aria-label="Main"><a href="index.html" >Home</a><a href="guide.html" aria-current="page">Quick start</a><a href="story.html" >The story</a></nav><a class="git" href="https://github.com/brossh/shibboleet">GitHub ↗</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="art/cup.png" width="38" height="38" alt="">Shibboleet</a>
+<nav aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#assistant">AI & MCP</a><a href="guide.html" aria-current="page">Quick start</a></nav><a class="git" href="https://github.com/brossh/shibboleet">GitHub ↗</a></div></header>
 <main id="main">
-<div class="stage"><div class="wrap mast"><div><div class="label">Field guide / Windows &amp; Linux</div><h1>First connection</h1></div><img src="art/raj-happy.webp" alt="Uncle Raj"></div></div>
-<div class="reading">
+<div class="reading"><div class="label">Quick start</div><h1>Your first SSH connection</h1>
 <p class="lead">Start with a test server you control. You’ll need its host name, account and an independent way to check its SSH fingerprint. The desktop client works without an AI account.</p>
 <h2>01. Get Shibboleet</h2>
-<div class="actions"><a class="btn gold" href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip">Download for Windows ↓</a><a class="btn light" href="https://github.com/brossh/shibboleet/releases/tag/v1.0.0">Release notes ↗</a></div>
+<div class="actions"><a class="btn primary" href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip">Download for Windows ↓</a><a class="btn light" href="https://github.com/brossh/shibboleet/releases/tag/v1.0.0">Release notes ↗</a></div>
 <p>Version 1.0.0 · Windows 10 and 11 · x64 · <a href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip.sha256">SHA-256 checksum</a></p>
-<p>Choose <strong>Extract All</strong> in File Explorer. Open the extracted folder and run <code>shibboleet.exe</code>. Keep the DLL files beside it. If you pinned an older copy, unpin the old shortcut and pin the new running window.</p>
+<p>The Windows executable is unsigned. Choose <strong>Extract All</strong> in File Explorer. Open the extracted folder and run <code>shibboleet.exe</code>. Keep the DLL files beside it. If you pinned an older copy, unpin the old shortcut and pin the new running window.</p>
 <p>Once the app opens, <a href="#vault">continue to the vault →</a></p>
 <h3 id="source">Linux and source builds</h3>
 <p>For Linux or a custom Windows build, download the project files and follow the build instructions.</p>
-<div class="actions"><a class="btn gold" href="https://github.com/brossh/shibboleet/archive/refs/heads/main.zip">Source ZIP ↓</a><a class="btn light" href="https://github.com/brossh/shibboleet#build-from-source">Build instructions ↗</a></div>
+<div class="actions"><a class="btn primary" href="https://github.com/brossh/shibboleet/archive/refs/heads/main.zip">Source ZIP ↓</a><a class="btn light" href="https://github.com/brossh/shibboleet#build-from-source">Build instructions ↗</a></div>
 <p>Alternatively, clone the repository. Open a shell in the project directory after downloading.</p>
 <pre>git clone https://github.com/brossh/shibboleet.git
 cd shibboleet</pre>
@@ -41,10 +40,11 @@ cargo run --locked -p gui --bin shibboleet</pre>
 <p>Open the MCP panel and enable the local HTTP connection. Give the assistant its own limited access to the test profile. Keep unrelated servers on <strong>No access</strong>. Configure your client with the local endpoint and its token through a secure credential setting. Keep tokens out of chats, screenshots and Git.</p>
 <p>Ask which directory you’re in. Watch the terminal. Next ask for a change to the test file and review the proposed lines if prompted. Permission settings and the selected folder affect which operations run immediately. Pause agents when you finish, or revoke access.</p>
 <aside>Approval rules help with mistakes. A hostile agent still needs isolation. Terminal output may contain sensitive data, and an external AI provider may receive it.</aside>
-<p><a href="https://github.com/brossh/shibboleet#using-shibboleet-with-an-mcp-client">MCP setup and limitations ↗</a> · <a href="index.html#episodes">Watch the examples →</a></p>
+<p><a href="https://github.com/brossh/shibboleet#using-shibboleet-with-an-mcp-client">MCP setup and limitations ↗</a> · <a href="index.html#assistant">Try the approval demo →</a></p>
 </div>
+
 </main>
-<footer><div class="wrap"><div><b>Shibboleet</b> · <a href="https://github.com/brossh/shibboleet/blob/main/LICENSE">AGPL-3.0-or-later</a></div>
-<a href="https://github.com/brossh">Meet the maker ↗</a><a href="https://github.com/brossh/shibboleet/issues">Report an issue ↗</a></div>
-<div class="wrap credit">Raj’s Tea footage and characters from the original series. Music in the clips: “Happy Beats / Business Moves vol. 9” by ende.app, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts shortened for the web.</div></footer>
+<footer><div class="wrap"><b>Shibboleet</b><a href="https://github.com/brossh/shibboleet/blob/main/LICENSE">AGPL-3.0-or-later</a>
+<a href="story.html">Project history</a><a href="https://github.com/brossh/shibboleet/issues">Report an issue ↗</a><a href="https://github.com/brossh/shibboleet/releases">Releases ↗</a></div>
+</footer>
 </body></html>
