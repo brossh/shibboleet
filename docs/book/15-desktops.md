@@ -14,6 +14,10 @@ VNC sends you a picture of a remote screen and sends your mouse and keystrokes b
 2. Click the machine’s screen to type.
 3. Sign in. The banner tells you where keystrokes are going.
 
+Watch it happen.
+
+![Working on a screen over VNC](images/15-vnc.gif)
+
 Here you’re looking at Shop as if you sat in front of its monitor. You can type the same commands as over SSH. The big difference is that an independent console can still work when SSH is broken. Locked yourself out with a settings change? This can be your way back.
 
 The VNC setup shown uses its own password without a username. You then sign in to the operating system inside that screen.

@@ -6,7 +6,7 @@ The most expensive mistakes happen at eleven at night to somebody who was absolu
 
 ## The red label
 
-Right-click an important server, open **Organise** and tick **Protected server**. The same setting lives under **Options**. Look for a red stripe in the list and a red label in the terminal title. A risky command can now prompt you before it runs.
+Right-click an important server, open **Organize** and tick **Protected server**. The same setting lives under **Options**. Look for a red stripe in the list and a red label in the terminal title. A risky command can now prompt you before it runs.
 
 [![Protected server warning](images/10-01-protected-server-warning.png)](images/10-01-protected-server-warning.png)
 
@@ -15,7 +15,7 @@ Right-click an important server, open **Organise** and tick **Protected server**
 3. Keep the command in the prompt to fix it.
 4. Proceed if you understand the consequences.
 
-Read **Why Shibboleet is asking**. Many a typo shows up right there. This check sees what you type at a shell prompt. It can’t see inside another program such as a database console.
+Read **Why Shibboleet asks**. Many a typo shows up right there. This check sees what you type at a shell prompt. It can’t see inside another program such as a database console.
 
 ## A way back
 
@@ -27,6 +27,10 @@ When Shibboleet detects a firewall, network or SSH configuration change, it can 
 
 1. A firewall change triggers a two-minute rollback offer.
 2. The countdown begins. Can you reach the site and sign in? If so, click **Keep changes**.
+
+Watch it happen.
+
+![A firewall change with a way back](images/10-wayback.gif)
 
 The server stores the old settings and runs the timer itself. Without confirmation within two minutes it restores them even if you’ve lost the connection. Meanwhile Shibboleet attempts a fresh login and reports success beside the timer.
 

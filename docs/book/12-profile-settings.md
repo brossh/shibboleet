@@ -15,7 +15,7 @@ A profile has eight pages. Day to day you’ll mostly use the first. We covered 
 5. Choose what opens after login.
 6. Inherit settings from another profile and follow its changes.
 
-If you tick just one box, try **Reconnect automatically**. Terminal opening (5) is off by default. Choose **Always** to save a click every time you sign in.
+If you tick just one box, try **Automatically reconnect**. Terminal opening (5) is off by default. Choose **After successful connection** to save a click every time you sign in.
 
 Inheritance (6) helps with a row of identical servers. Configure one and let the rest follow it. Change a single setting in a child profile to make that one value independent.
 
@@ -50,9 +50,13 @@ A database or admin page is deliberately closed to the outside world. You still 
 1. Local port 8080 leads to port 80 on the server.
 2. Save the rule in the table to open it automatically at login.
 
+Watch it happen.
+
+![Adding a tunnel](images/12-tunnel.gif)
+
 Connect, then visit `http://127.0.0.1:8080` in your browser. You’ll see the remote site even if it has no public address.
 
-**Local** forwards bring a remote service to you. You’ll use these most often. **Reverse** forwards let the server reach a service on your computer, useful for showing someone an app you’re developing.
+**Local** forwards bring a remote service to you. You’ll use these most often. **Remote** forwards let the server reach a service on your computer, useful for showing someone an app you’re developing.
 
 Skip the form by clicking **Forward** beside a port in the system monitor. See [Tools](16-tools.md).
 

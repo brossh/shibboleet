@@ -176,7 +176,7 @@ The final `True` in `_Shiba_TerminalType` presses Enter. Turn sharing off again 
 |---|---|
 |`_Shiba_TerminalSplit`|Split a pane and return the new ID|
 |`_Shiba_TerminalFind`|Find text|
-|`_Shiba_TerminalSnippet`|Insert a saved command by name|
+|`_Shiba_TerminalSnippet`|Insert a snippet by name|
 |`_Shiba_TerminalMenu`|Choose a pane menu item|
 |`_Shiba_TerminalContext`|Choose a right-click action|
 |`_Shiba_TerminalClose`|Close the pane|
@@ -202,7 +202,7 @@ _Shiba_FileIfExists($files[0], $files[1], "overwrite")
 Here’s a new server with automatic reconnect, a tunnel and a tag.
 
 ```autoit
-_Shiba_ProfileCreate("Warehouse", "sklad.example.com", "store")
+_Shiba_ProfileCreate("Warehouse", "warehouse.example.com", "store")
 _Shiba_OptionSet("options.reconnect", True)
 _Shiba_TunnelAdd("local", 8080, "127.0.0.1:80")
 _Shiba_ProfileSave()

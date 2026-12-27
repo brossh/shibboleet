@@ -26,14 +26,17 @@
 
 ## What can I do with Shibboleet?
 
-| Task | How it works |
-| --- | --- |
-| [Troubleshoot a live service](docs/book/03-terminal.md) | Follow logs beside a shell, search every terminal and group repeated lines. Reconnect in the same pane with earlier output still visible. |
-| [Move a website](docs/book/06-between-servers.md) | Put two servers side by side and drag folders across. Preview a mirror, queue transfers or edit a remote file in your usual editor. Recover earlier saves during the session. |
-| [Reach an internal dashboard](docs/book/12-profile-settings.md#tunnels) | Forward a private port over SSH. Open it in your browser or save the tunnel to start at login. |
-| [Manage a group of machines](docs/book/16-tools.md) | Check disk use, memory, failed services and listening ports. Run one command across connected hosts and see which answers differ. |
-| [Protect a production server](docs/book/10-safeguards.md) | Mark important profiles, review risky shell commands and set a timed rollback before changing SSH or firewall settings on Linux. |
-| [Work with an AI agent](docs/book/08-ai-assistant.md) | Give each assistant an expiring token, limit it to selected servers and inspect its activity. Reject a change with feedback or pause all agents. |
+**[Troubleshoot a live service](docs/book/03-terminal.md).** Follow logs beside a shell, search every terminal and group repeated lines. Reconnect in the same pane with earlier output still visible.
+
+**[Move a website](docs/book/06-between-servers.md).** Put two servers side by side and drag folders across. Preview a mirror, queue transfers or edit a remote file in your usual editor. Recover earlier saves during the session.
+
+**[Reach an internal dashboard](docs/book/12-profile-settings.md#tunnels).** Forward a private port over SSH. Open it in your browser or save the tunnel to start at login.
+
+**[Manage a group of machines](docs/book/16-tools.md).** Check disk use, memory, failed services and listening ports. Run one command across connected hosts and see which answers differ.
+
+**[Protect a production server](docs/book/10-safeguards.md).** Mark important profiles, review risky shell commands and set a timed rollback before changing SSH or firewall settings on Linux.
+
+**[Work with an AI agent](docs/book/08-ai-assistant.md).** Give each assistant an expiring token, limit it to selected servers and inspect its activity. Reject a change with feedback or pause all agents.
 
 <details>
 <summary><strong>All connection types, authentication and automation options</strong></summary>
@@ -139,7 +142,7 @@ The tea shop wants to retire one discount code. Why is the assistant deleting **
 
 ## Documentation
 
-- [**The Shibboleet Book**](docs/book/README.md) — the full English manual with all 90 original illustrations, translated captions and code examples. Start with [your first session](docs/book/02-connect.md) or jump to [troubleshooting](docs/book/18-troubleshooting.md).
+- [**The Shibboleet Book**](docs/book/README.md) — the full English manual with 90 pictures and 17 short animations of the English interface, and code examples. Start with [your first session](docs/book/02-connect.md) or jump to [troubleshooting](docs/book/18-troubleshooting.md).
 - [Technical reference](REFERENCE.md) — the full feature list, build instructions, agent permissions and roadmap.
 - [Automation library](automation/autoit/README.md) · [Control names](docs/AUTOMATION-NAMES.md) · [Function reference](automation/autoit/FUNCTIONS.md)
 

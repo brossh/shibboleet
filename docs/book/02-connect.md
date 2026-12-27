@@ -11,6 +11,10 @@ SSH lets you use another computer’s command line over an encrypted connection.
 3. The square turns green. Open the terminal.
 4. You’re on the server. Time to work.
 
+Watch it happen.
+
+![A first session from an empty form to a shell](images/02-first.gif)
+
 That’s the whole chapter in four frames. Let’s slow it down.
 
 ## Fill in the form

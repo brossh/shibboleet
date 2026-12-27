@@ -8,14 +8,18 @@ A key pair has two halves. Keep the private key with you. Put the public key on 
 
 ## Make a key
 
-Expand the arrow at the end of the SSH row and click **Client keys**.
+Expand the arrow at the end of the SSH row and click **Client key manager**.
 
 [![Create and export a key](images/04-01-create-and-export-a-key.png)](images/04-01-create-and-export-a-key.png)
 
-1. The list is empty. Choose **Create key**.
+1. The list is empty. Choose **Generate key**.
 2. Select Ed25519, choose a passphrase and label the key so you know whose it is.
 3. Select the new key and click **Export**.
 4. Export the public half in OpenSSH format. That’s what goes on the server.
+
+Watch it happen.
+
+![Creating a key and exporting its public half](images/04-key.gif)
 
 Ed25519 is a good starting point. Older servers may need RSA. The last choice, ML-DSA-44 + Ed25519, is a post-quantum hybrid for compatible servers (OpenSSH 10.6 or newer).
 
@@ -46,7 +50,7 @@ Use **two** arrows, `>>`. A single `>` replaces the whole file, taking everyone 
 
 ## The other list of keys
 
-**Host keys** holds the fingerprints you trusted on your first visits.
+**Host key manager** holds the fingerprints you trusted on your first visits.
 
 [![Remembered servers](images/04-03-remembered-servers.png)](images/04-03-remembered-servers.png)
 

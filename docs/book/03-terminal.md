@@ -22,8 +22,12 @@ Those are Shibboleet’s terminal shortcuts. Other keystrokes go to the server. 
 [![Three terminal panes](images/03-01-three-terminal-panes.png)](images/03-01-three-terminal-panes.png)
 
 1. Work on the left.
-2. Watch the website log at top right.
-3. Follow the shop’s live log below. New lines appear by themselves.
+2. Follow the shop’s live log on the right. New lines appear by themselves.
+3. Check the memory in a third pane below.
+
+Watch it happen.
+
+![Splitting a terminal](images/03-split.gif)
 
 The two split buttons open a shell to the right or below. Drag the divider to resize or double-click it to equalise the panes. Drag a pane by its title bar. The blue title shows where your typing goes.
 
@@ -37,7 +41,11 @@ Open three terminals and select **Broadcast input** from the pane menu.
 
 1. Every pane carries a warning. Every keystroke goes to all of them. Switch it off when you’re done!
 
-For a single command, **Run on multiple servers** in [Tools](16-tools.md) is usually easier.
+Watch it happen.
+
+![Typing into three terminals at once](images/03-broadcast.gif)
+
+For a single command, **Run on several servers** in [Tools](16-tools.md) is usually easier.
 
 ## Find something that scrolled past
 
@@ -75,7 +83,7 @@ Right-click inside the terminal for a longer menu.
 
 1. Prepare the next command or a whole list.
 2. Arrange a fallback before risky network changes.
-3. Pick a saved command.
+3. Pick a snippet, which is a saved command.
 4. Save the screen contents to a file.
 5. Search the list of terminal actions.
 
@@ -89,11 +97,15 @@ A tutorial gives you seven commands. Either you keep switching windows or you pa
 2. The first is done. Edit or skip the second if needed.
 3. All three ran in order. The archive is ready.
 
+Watch it happen.
+
+![Running a list one command at a time](images/03-prepare.gif)
+
 Use **Prepare commands** to send them one by one and inspect each result. You can also write the next command while the current one runs.
 
 ### Save the commands you keep retyping
 
-Give a weekly command a name under **Settings → Saved commands**.
+Give a weekly command a name under **Settings → Snippets**.
 
 [![Command templates](images/03-08-command-templates.png)](images/03-08-command-templates.png)
 
@@ -101,6 +113,10 @@ Give a weekly command a name under **Settings → Saved commands**.
 2. Right-click in a terminal and pick a saved command.
 3. When asked for the service, enter `nginx`.
 4. Check the line and press Enter.
+
+Watch it happen.
+
+![Using a snippet](images/03-snippet.gif)
 
 For example, `systemctl restart {{service}}` prompts for the service name and fills it in for you.
 
@@ -146,7 +162,7 @@ Shibboleet compares the server with its state at your previous login. No line me
 5. Confirm multiline pastes to prevent accidents.
 6. Copy shell integration code to mark command boundaries.
 
-Put the lines from **Copy code** (6) in `~/.bashrc` on the server. Once your shell loads them, Shibboleet knows where each command starts and ends. Right-click to copy just the last command’s output or jump between commands.
+Put the lines from **Copy snippet** (6) in `~/.bashrc` on the server. Once your shell loads them, Shibboleet knows where each command starts and ends. Right-click to copy just the last command’s output or jump between commands.
 
 ## When the connection drops
 

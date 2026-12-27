@@ -30,7 +30,7 @@ For an administrator-owned file, if you have the necessary rights, right-click t
 
 ## The script fails with `/bin/bash^M`
 
-Windows and Linux mark line endings differently. A Windows script can leave a stray `^M` on Linux. Shibboleet can fix line endings during upload without changing your local file. For a script already on the server, right-click and choose **Convert line endings to Linux**.
+Windows and Linux mark line endings differently. A Windows script can leave a stray `^M` on Linux. Shibboleet can fix line endings during upload without changing your local file. For a script already on the server, right-click and choose **Convert to Linux line endings**.
 
 ## Unusual filenames
 
@@ -47,7 +47,7 @@ Transfers wait in line and several can run together. Right-click a transfer to s
 3. **Remote** does the same on the server.
 4. **Queue** controls what goes first and what waits.
 
-Use **Queue paused** to line up downloads during the day and start them in the evening. Set the number of simultaneous transfers in [Application settings](17-settings.md). Parallel transfers help with lots of small files. A single large file won’t benefit.
+Use **Toggle Enqueue paused** to line up downloads during the day and start them in the evening. Set the number of simultaneous transfers in [Application settings](17-settings.md). Parallel transfers help with lots of small files. A single large file won’t benefit.
 
 ---
 

@@ -47,9 +47,9 @@ With a saved `sudo` password the assistant can request a command using `sudo`. R
 
 ## What happened over lunch?
 
-Enable the activity log in settings. Open it under **Tools → Activity log**.
+Enable the work journal in settings. Open it under **Tools → Work journal**.
 
-[![Activity log](images/09-03-activity-log.png)](images/09-03-activity-log.png)
+[![Work journal](images/09-03-activity-log.png)](images/09-03-activity-log.png)
 
 1. Choose a time range.
 2. Filter by server.

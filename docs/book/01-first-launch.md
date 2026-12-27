@@ -11,6 +11,10 @@ Shibboleet needs somewhere to keep your server passwords. It calls this safe a *
 3. The window opens. The list on the left is empty because you haven’t added a server yet.
 4. Next time you’ll only need to type the password once.
 
+Watch it happen.
+
+![Creating a vault](images/01-vault.gif)
+
 Use at least eight characters. A few unrelated words are easier to remember than `Xk9$mP2` and can be harder to guess.
 
 > [!WARNING]

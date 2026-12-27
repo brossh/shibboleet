@@ -23,22 +23,26 @@ Already using PuTTY, WinSCP or MobaXterm? Try **Tools → Import servers** befor
 
 [![Import profiles](images/11-02-import-profiles.png)](images/11-02-import-profiles.png)
 
-1. Choose **From file** and pick the source program or CSV.
+1. Choose **From a file** and pick the source program or CSV.
 2. Locate the file.
 3. Untick unwanted entries and import.
 4. Five servers now appear in the list.
+
+Watch it happen.
+
+![Importing servers](images/11-import.gif)
 
 Shibboleet understands 19 programs. Passwords it can read go into the vault too. A spreadsheet works just as well. Export it from Excel as CSV with these columns.
 
 ```text
 name,host,port,user
 Mail,mail.example.com,22,admin
-Warehouse,sklad.example.com,22,store
+Warehouse,warehouse.example.com,22,store
 ```
 
 ## Edit
 
-Select a server, change the fields on the right and click **Save**. Until then the status line says **Unsaved changes** and **Reset** reverts them. Try to leave without saving and Shibboleet asks first.
+Select a server, change the fields on the right and click **Save**. Until then the status line says **Unsaved changes** and **Discard** reverts them. Try to leave without saving and Shibboleet asks first.
 
 ## One machine, several ways in
 
@@ -84,7 +88,7 @@ WinRM and SSH share the same search, pane controls and terminal menus. See [Remo
 2. Check the server’s health.
 3. Use Mosh over a flaky link if installed on the server.
 
-**Copy shortcut command** gives you a command for a desktop shortcut. Click the shortcut to sign in directly. Shibboleet needs to be running with the vault unlocked.
+**Copy command for a shortcut** gives you a command for a desktop shortcut. Click the shortcut to sign in directly. Shibboleet needs to be running with the vault unlocked.
 
 ## Get organised
 
@@ -92,12 +96,12 @@ Ten servers fit in your head. By thirty you’ll want tags.
 
 [![Group by tag](images/11-06-group-by-tag.png)](images/11-06-group-by-tag.png)
 
-1. Tag a server, for example **Websites**.
+1. Tag a server, for example **Sites**.
 2. Group by tag in settings.
 3. The list sorts into sections.
 4. Search finds tags too.
 
-Give each server one tag. Try grouping by client or purpose, such as Websites, Office and Development. Search checks name, address, username and tag together. Use the funnel to narrow things down.
+Give each server one tag. Try grouping by client or purpose, such as Sites, Office and Development. Search checks name, address, username and tag together. Use the funnel to narrow things down.
 
 [![Filter profiles](images/11-07-filter-profiles.png)](images/11-07-filter-profiles.png)
 
@@ -140,9 +144,9 @@ A single `.vssh` file uses a password you choose. Send the file to a colleague a
 2. Enter the filename.
 3. Click **Save** and choose the file password.
 
-For the whole list open **Profile sets**.
+For the whole list open **Profile bundles**.
 
-[![Profile sets](images/11-11-profile-sets.png)](images/11-11-profile-sets.png)
+[![Profile bundles](images/11-11-profile-sets.png)](images/11-11-profile-sets.png)
 
 1. Read a set from a file.
 2. Write all profiles without passwords or private keys.

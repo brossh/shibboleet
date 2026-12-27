@@ -33,7 +33,7 @@ There’s a shared token, but a dedicated one is easier to limit. Give it a week
 
 ## Connect the assistant
 
-**Copy settings** gives you a configuration snippet containing the endpoint and token. It looks like this.
+**Copy configuration** gives you a configuration snippet containing the endpoint and token. It looks like this.
 
 ```json
 {
@@ -73,6 +73,10 @@ Now watch.
 2. See each command, time and result.
 3. The same commands appear in your terminal as they run.
 
+Watch it happen.
+
+![An assistant works in your terminal and is paused](images/08-work.gif)
+
 Click in the terminal at any point to take over. **Agents** at the bottom opens the panel on the right.
 
 ## A request to change something
@@ -106,6 +110,10 @@ The agent wrote the explanation. Read the actual command in the white box before
 3. Now it wants to delete pictures. Explain why and reject.
 4. The folder survives and the agent gets your reply word for word.
 
+Watch it happen.
+
+![Allowing one change and rejecting another](images/08-agent.gif)
+
 **Answer to the agent** may be the most useful field here. A bare “no” leaves it guessing. Try “Keep those pictures, we still need them. Move them to `/srv/site/old` instead.”
 
 Undo applies to supported file changes. You can’t un-restart a service.
@@ -123,7 +131,7 @@ Click **Decide later** to dismiss the card. The request won’t run while it wai
 
 [![Pause agents](images/08-08-pause-agents.png)](images/08-08-pause-agents.png)
 
-1. Agents stay paused until you click **Resume**.
+1. Agents stay paused until you click **Resume agents**.
 2. The panel confirms the pause.
 3. Your deferred request is still there.
 

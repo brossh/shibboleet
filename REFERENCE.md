@@ -238,15 +238,19 @@ Shibboleet connects assistants over HTTP only; keep `shibboleet` running while a
 
 The server has 29 tools. Each answers with a typed result, and every action has the same life: `completed`, `running`, `pending_approval`, `rejected`, `failed` or `cancelled`.
 
-| Group | Tools |
-| --- | --- |
-| Overview and connection | `get_overview`, `list_profiles`, `connect`, `diagnose_login` |
-| Commands | `run_command`, `run_on_hosts`, `get_action`, `cancel_action` |
-| Terminal | `read_terminal`, `write_terminal` |
-| Files | `sftp_list`, `sftp_stat`, `sftp_read`, `sftp_hash`, `sftp_write`, `sftp_edit`, `sftp_mkdir`, `sftp_move`, `sftp_copy`, `sftp_delete`, `sftp_chmod` |
-| Transfers | `sftp_download`, `sftp_upload`, `sftp_sync`, `list_transfers` |
-| Tunnels | `list_tunnels`, `open_tunnel`, `close_tunnel` |
-| Telling you | `report_progress` |
+**Looking around.** `get_overview` tells the agent what is open now, and `list_profiles` lists the servers it may see. `connect` logs in to one of them. If that fails, `diagnose_login` helps to find out why.
+
+**Running commands.** `run_command` works on one server, `run_on_hosts` on several. `get_action` returns the result or waits for your decision, and `cancel_action` stops the command.
+
+**Using the terminal.** `read_terminal` reads what is on the screen, `write_terminal` types into it.
+
+**Working with files.** To look: `sftp_list`, `sftp_stat`, `sftp_read` and `sftp_hash`. To change: `sftp_write`, `sftp_edit`, `sftp_mkdir`, `sftp_move`, `sftp_copy`, `sftp_delete` and `sftp_chmod`.
+
+**Moving files between the computer and the server.** `sftp_download`, `sftp_upload` and `sftp_sync` do the copying, `list_transfers` shows how far it is.
+
+**Tunnels.** `open_tunnel`, `close_tunnel` and `list_tunnels`.
+
+**Telling you what it is doing.** `report_progress` puts a message into the **Agent activity** panel.
 
 There are also resources (`brossh://overview`, `profiles`, `tunnels`, `transfers`, `help`, and the log of a session) and ready-made prompts: `check_server`, `change_config`, `deploy_folder`, `compare_servers`, `fix_login`.
 
@@ -266,28 +270,19 @@ The log files, saved reports, the control interface and what AI agents read stay
 
 ## Project layout
 
-| Path | What it is |
-| :--- | :--- |
-| `crates/gui` | `shibboleet`: egui desktop app (terminal, SFTP UI, profile editor, agent approval UI) and the `command_risk.rs` classifier (`crates/gui/src/core/`) |
-| `crates/mcp` | MCP server: authenticated HTTP transport (built into `shibboleet`) and tool definitions, a thin layer over the agent requests of `crates/control/src/agent.rs`, which the app decides about |
-| `crates/control` | local control API |
-| `crates/ssh-transport` | SSH transport, auth, tunnels, SFTP |
-| `crates/vault-core` | encrypted vault, profiles, `.vssh` files |
-| `crates/keyring` | key generation/import/export, `ssh-agent` (vendored `ssh-key` / `rooste-keys` in `crates/keyring/vendor`) |
-| `crates/audit-log` | structured audit log |
-| `crates/local-autocomplete` | terminal autosuggestions |
-| `crates/proxy-bridge`, `crates/ftp-bridge` | SOCKS+HTTP proxy bridge, loopback FTP bridge |
-| `crates/ftp-client` | FTP client with TLS: several connections, TLS sessions taken up again, large downloads in parts |
-| `crates/rdp-client`, `crates/vnc-client`, `crates/telnet-client`, `crates/winrm-client`, `crates/serial`, `crates/mosh` | other protocols |
-| `crates/netscan` | network scanner |
-| `crates/installer` | `shibboleet-installer` (setup wizard) |
-| `crates/webdav-drive` | a remote folder as a Windows drive |
-| `crates/platform` | operating-system layer: private files, local control channel, process groups, registry, SMB shares |
-| `packaging/windows` | Windows build environment and zip packaging |
-| `packaging/linux` | AppImage/tarball packaging, desktop entry, MIME type, Docker builder |
-| `third_party`, `vendor/libtelnet` | vendored third-party code (see below) |
-| `assets` | application icons |
-| `docs/` | GitHub Pages site and automation reference |
+**The app itself** is in `crates/gui`: the window, the terminal, the file manager, the profile editor and the cards for agent requests. The rules that check commands are there too, in `crates/gui/src/core/command_risk.rs`.
+
+**AI agents and automation.** `crates/mcp` is the MCP server built into the app. It is a thin layer over the agent requests in `crates/control/src/agent.rs`, and the app decides about them. `crates/control` is the local control API, and `crates/audit-log` writes the audit log.
+
+**SSH, passwords and keys.** `crates/ssh-transport` does the SSH connection, login, tunnels and SFTP. `crates/vault-core` holds the encrypted vault, the profiles and `.vssh` files. `crates/keyring` creates, imports and exports keys and contains the `ssh-agent`; the key libraries it uses are in `crates/keyring/vendor`.
+
+**Other protocols.** Each has its own folder: `crates/rdp-client`, `crates/vnc-client`, `crates/telnet-client`, `crates/winrm-client`, `crates/serial` and `crates/mosh`. `crates/ftp-client` is the FTP client with TLS. It uses several connections and downloads large files in parts.
+
+**Helpers.** `crates/local-autocomplete` suggests commands while you type. `crates/netscan` scans the network. `crates/proxy-bridge` is the SOCKS and HTTP proxy, `crates/ftp-bridge` lets FTP-only programs reach SFTP files, and `crates/webdav-drive` shows a server folder as a Windows drive. `crates/platform` covers what differs between Windows and Linux, such as private files, the registry and SMB shares.
+
+**Building and installing.** `packaging/windows` and `packaging/linux` make the packages, and `crates/installer` is the setup wizard for Linux.
+
+**Everything else.** `third_party` and `vendor/libtelnet` hold code by other authors (see below), `assets` the icons, and `docs` the book, the website and the automation reference.
 
 ---
 

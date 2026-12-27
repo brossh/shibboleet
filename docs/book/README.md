@@ -4,7 +4,7 @@
 
 Shibboleet is for people with servers to look after. Open a shell, carry files back and forth, keep passwords in a vault and give an AI assistant a job with limits you choose.
 
-[Jump to the chapter list](#chapters) or read straight through. Match red numbers to the English list below each picture. On multi-frame pages the list follows the frames in order. The original screenshots are in Russian. The captions give you the English controls and explain what happens when you use them.
+[Jump to the chapter list](#chapters) or read straight through. Match red numbers to the English list below each picture. On multi-frame pages the list follows the frames in order.
 
 [![The main window](images/00-01-the-main-window.png)](images/00-01-the-main-window.png)
 
@@ -57,7 +57,7 @@ Shibboleet is for people with servers to look after. Open a shell, carry files b
 
 ## About the screenshots
 
-Two Linux machines played the parts of **Shop** (Магазин), a fictional tea shop’s website, and **Backups** (Копии), where its backups live. We ran the sessions on real test machines on the same computer. That explains the unusual loopback addresses `127.0.0.21` and `127.0.0.22`. Substitute your own server names and addresses throughout, including in the scripts.
+Two Linux machines played the parts of **Shop**, a fictional tea shop’s website, and **Backups**, where its backups live. We ran the sessions on real test machines on the same computer. That explains the unusual loopback addresses `127.0.0.21` and `127.0.0.22`. Substitute your own server names and addresses throughout, including in the scripts.
 
 ---
 

@@ -168,8 +168,7 @@ If Not _Shiba_FolderOpen($window[0], $window[2], "/srv/backups") Then Fail("Remo
 
 _Shiba_FileDownload($window[0], $name, 3600000)   ; large file, wait up to an hour
 If @error Then Fail($name & ": " & _Shiba_ErrorText(@error))
-MsgBox(64, "Backups", $name & " downloaded
-")
+MsgBox(64, "Backups", $name & " downloaded")
 ```
 
 ## Run on a schedule

@@ -24,13 +24,17 @@ Which server is running out of disk space? Ask them together.
 3. Run it.
 4. Compare results. Matching answers share a row.
 
+Watch it happen.
+
+![One command on several servers](images/16-many.gif)
+
 Connect to the servers first. Failures appear at the top. With identical output grouped, the tenth machine that disagrees with the other nine is hard to miss.
 
 Choose non-interactive commands because nobody can answer prompts. For example, `apt upgrade -y` accepts prompts automatically. Review planned upgrades first.
 
 ## System monitor
 
-Right-click a server and choose **Open with → System monitor**. You don’t need to install a monitoring agent on the server.
+Right-click a server and choose **Open with → Open System Monitor**. You don’t need to install a monitoring agent on the server.
 
 [![System monitor](images/16-03-system-monitor.png)](images/16-03-system-monitor.png)
 
@@ -39,7 +43,7 @@ Right-click a server and choose **Open with → System monitor**. You don’t ne
 3. Disks.
 4. Check listening ports and click **Forward** to create a tunnel.
 
-If **Needs attention** is empty you can often stop there. Look for **Open to network** beside ports. It means the service listens beyond localhost, though a firewall may still limit access. Expected for a public website, worth checking for a database.
+If **What needs attention** is empty you can often stop there. Look for *open to the network* beside ports. It means the service listens beyond localhost, though a firewall may still limit access. Expected for a public website, worth checking for a database.
 
 ## Network scanner
 
@@ -82,7 +86,7 @@ Tomorrow click **Open** to restore tabs, split terminals and folders.
 
 **Serial** uses a cable from your computer to a switch or board. Look up the baud rate in the device manual. Common values include 9600 and 115200.
 
-**Servers on multiple computers** keeps home and work lists in step. Pick a shared folder both can see, such as cloud storage. The files are encrypted with a password you choose. Shibboleet previews differences before syncing and asks before deleting anything.
+**Hosts on several computers** keeps home and work lists in step. Pick a shared folder both can see, such as cloud storage. The files are encrypted with a password you choose. Shibboleet previews differences before syncing and asks before deleting anything.
 
 ## Clipboard history
 

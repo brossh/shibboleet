@@ -11,6 +11,10 @@ Moving a website usually means downloading everything, waiting, uploading it aga
 3. Ctrl-click three entries and drag them left.
 4. The folders and file arrive. Each transfer appears below.
 
+Watch it happen.
+
+![Copying from server to server](images/06-servers.gif)
+
 The trick is that **Local files** above the left pane is clickable. Pick a server from that list. From there it’s the same select-and-drag routine. Data passes through memory on your computer without landing on your disk. Neither server receives the other’s password.
 
 ## Servers without SSH

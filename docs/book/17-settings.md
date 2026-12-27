@@ -2,7 +2,7 @@
 
 [The Shibboleet Book](README.md)  /  Chapter 17 of 19
 
-Click **Settings** at the top. There are ten pages, but you’ll probably change only a handful of things. **Find a setting** searches all pages together.
+Click **Settings** at the top. There are ten pages, but you’ll probably change only a handful of things. **Find settings** searches all pages together.
 
 Click **OK** to apply changes. **AI & MCP** is the exception. Its changes take effect immediately.
 
@@ -31,7 +31,7 @@ If your eyes are tired, increase the interface text size. Terminal text has a se
 
 [![Terminal aids](images/17-03-terminal-aids.png)](images/17-03-terminal-aids.png)
 
-1. Warnings for risky commands.
+1. A way back before risky changes.
 2. Changes since last login.
 3. Hover hints.
 4. Colour highlights for errors and warnings.
@@ -49,7 +49,7 @@ The first three are covered in [Life in the terminal](03-terminal.md) and [Keepi
 
 - **Profile list** controls grouping and sorting. See [Server profiles](11-profiles.md).
 - **AI & MCP** covers assistants. See [An AI assistant on your server](08-ai-assistant.md) and [What an assistant may do](09-permissions.md).
-- **Saved commands** holds the templates from [Life in the terminal](03-terminal.md).
+- **Snippets** holds the templates from [Life in the terminal](03-terminal.md).
 - **Updates** accepts the address to check for new versions. Leave it empty and Shibboleet won’t contact an update server.
 
 ## Where to start
