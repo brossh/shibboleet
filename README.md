@@ -8,7 +8,7 @@
   <a href="https://github.com/brossh/shibboleet/releases/download/v1.0.0/shibboleet-1.0.0-windows-x86_64.zip"><strong>Download for Windows</strong></a> ·
   <a href="REFERENCE.md#build-from-source">Build for Linux</a> ·
   <a href="https://www.youtube.com/watch?v=b4FFUiFR2oI">Watch the demo</a> ·
-  <a href="docs/book/README.md"><strong>Read the book</strong></a> ·
+  <a href="https://github.com/brossh/shibboleet/wiki"><strong>Documentation</strong></a> ·
   <a href="https://brossh.github.io/shibboleet/">Website</a>
 </p>
 
@@ -22,21 +22,21 @@
 
 **Watch a change go through review.** The shop closes at 18:00. The agent proposes 20:00. Shibboleet holds the edit until the operator rejects it, then shows the corrected diff before saving. The last command checks the file on the server.
 
-*Recorded in Shibboleet on a test server with scripted MCP requests and review clicks.* [Step-by-step guide](docs/book/08-ai-assistant.md) · [See the split terminal](docs/art/terminal.png)
+*Recorded in Shibboleet on a test server with scripted MCP requests and review clicks.* [Step-by-step guide](https://github.com/brossh/shibboleet/wiki/An-AI-assistant-on-your-server) · [See the split terminal](docs/art/terminal.png)
 
 ## What can I do with Shibboleet?
 
-**[Troubleshoot a live service](docs/book/03-terminal.md).** Follow logs beside a shell, search every terminal and group repeated lines. Reconnect in the same pane with earlier output still visible.
+**[Troubleshoot a live service](https://github.com/brossh/shibboleet/wiki/Life-in-the-terminal).** Follow logs beside a shell, search every terminal and group repeated lines. Reconnect in the same pane with earlier output still visible.
 
-**[Move a website](docs/book/06-between-servers.md).** Put two servers side by side and drag folders across. Preview a mirror, queue transfers or edit a remote file in your usual editor. Recover earlier saves during the session.
+**[Move a website](https://github.com/brossh/shibboleet/wiki/Copy-between-servers).** Put two servers side by side and drag folders across. Preview a mirror, queue transfers or edit a remote file in your usual editor. Recover earlier saves during the session.
 
-**[Reach an internal dashboard](docs/book/12-profile-settings.md#tunnels).** Forward a private port over SSH. Open it in your browser or save the tunnel to start at login.
+**[Reach an internal dashboard](https://github.com/brossh/shibboleet/wiki/Profile-settings#tunnels).** Forward a private port over SSH. Open it in your browser or save the tunnel to start at login.
 
-**[Manage a group of machines](docs/book/16-tools.md).** Check disk use, memory, failed services and listening ports. Run one command across connected hosts and see which answers differ.
+**[Manage a group of machines](https://github.com/brossh/shibboleet/wiki/Tools).** Check disk use, memory, failed services and listening ports. Run one command across connected hosts and see which answers differ.
 
-**[Protect a production server](docs/book/10-safeguards.md).** Mark important profiles, review risky shell commands and set a timed rollback before changing SSH or firewall settings on Linux.
+**[Protect a production server](https://github.com/brossh/shibboleet/wiki/Keeping-a-way-back-in).** Mark important profiles, review risky shell commands and set a timed rollback before changing SSH or firewall settings on Linux.
 
-**[Work with an AI agent](docs/book/08-ai-assistant.md).** Give each assistant an expiring token, limit it to selected servers and inspect its activity. Reject a change with feedback or pause all agents.
+**[Work with an AI agent](https://github.com/brossh/shibboleet/wiki/An-AI-assistant-on-your-server).** Give each assistant an expiring token, limit it to selected servers and inspect its activity. Reject a change with feedback or pause all agents.
 
 <details>
 <summary><strong>All connection types, authentication and automation options</strong></summary>
@@ -46,7 +46,7 @@
 - **SSH** supports passwords, public keys, OpenSSH certificates, SSH agents and keyboard-interactive prompts. Manage host keys, generate client keys and use TOTP or HOTP codes.
 - **Mosh** keeps an interactive session usable over changing networks when the server has Mosh installed.
 - **WinRM** opens remote PowerShell with command history and completion. **Telnet** supports legacy devices on trusted networks. **Serial** connects to equipment through a local port.
-- **RDP** and **VNC** put a remote screen beside your terminal. Route a desktop through SSH and save multiple desktops behind one gateway. [Desktop guide](docs/book/15-desktops.md)
+- **RDP** and **VNC** put a remote screen beside your terminal. Route a desktop through SSH and save multiple desktops behind one gateway. [Desktop guide](https://github.com/brossh/shibboleet/wiki/Remote-desktops-and-Windows)
 
 ### Files and networking
 
@@ -57,8 +57,8 @@
 
 ### Profiles and automation
 
-- [Profiles](docs/book/11-profiles.md) group services and accounts by machine. Import existing connections, tag servers, share encrypted profiles and restore workspaces.
-- [AutoIt on Windows](docs/book/13-autoit.md) operates controls by name. [Five example scripts](docs/book/14-recipes.md) cover disk reports, publishing, profile imports, log alerts and backup downloads.
+- [Profiles](https://github.com/brossh/shibboleet/wiki/Server-profiles) group services and accounts by machine. Import existing connections, tag servers, share encrypted profiles and restore workspaces.
+- [AutoIt on Windows](https://github.com/brossh/shibboleet/wiki/Automate-Shibboleet-with-AutoIt) operates controls by name. [Five example scripts](https://github.com/brossh/shibboleet/wiki/Five-AutoIt-recipes) cover disk reports, publishing, profile imports, log alerts and backup downloads.
 - The built-in [MCP server](REFERENCE.md#using-shibboleet-with-an-mcp-client) accepts HTTP clients. The [technical reference](REFERENCE.md#features) also covers command-line controls, the local control API, transfer options and platform limitations.
 
 </details>
@@ -138,11 +138,11 @@ The tea shop wants to retire one discount code. Why is the assistant deleting **
 
 <a id="using-shibboleet-with-an-mcp-client"></a>
 
-**Before connecting an agent**, check [what can run without approval](docs/book/09-permissions.md). Some reads and permitted writes can run immediately. Approval rules help catch mistakes but cannot isolate a hostile agent. [MCP setup](REFERENCE.md#using-shibboleet-with-an-mcp-client) · [Known limitations](REFERENCE.md#current-limitations)
+**Before connecting an agent**, check [what can run without approval](https://github.com/brossh/shibboleet/wiki/What-an-assistant-may-do). Some reads and permitted writes can run immediately. Approval rules help catch mistakes but cannot isolate a hostile agent. [MCP setup](REFERENCE.md#using-shibboleet-with-an-mcp-client) · [Known limitations](REFERENCE.md#current-limitations)
 
 ## Documentation
 
-- [**The Shibboleet Book**](docs/book/README.md) — the full English manual with 90 pictures and 17 short animations of the English interface, and code examples. Start with [your first session](docs/book/02-connect.md) or jump to [troubleshooting](docs/book/18-troubleshooting.md).
+- [**The project wiki**](https://github.com/brossh/shibboleet/wiki) — The Shibboleet Book, a full English manual with 90 pictures and 17 short animations of the English interface, and code examples. Start with [your first session](https://github.com/brossh/shibboleet/wiki/Connect-to-a-server) or jump to [troubleshooting](https://github.com/brossh/shibboleet/wiki/Troubleshooting).
 - [Technical reference](REFERENCE.md) — the full feature list, build instructions, agent permissions and roadmap.
 - [Automation library](automation/autoit/README.md) · [Control names](docs/AUTOMATION-NAMES.md) · [Function reference](automation/autoit/FUNCTIONS.md)
 
